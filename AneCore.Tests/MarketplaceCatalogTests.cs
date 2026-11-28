@@ -65,6 +65,15 @@ public class MarketplaceCatalogTests
     public void RejectsSpoofedUrlsAndNonListingPages(string url) =>
         Assert.That(MarketplaceCatalog.TryResolve(url, out _), Is.False);
 
+    [TestCase("https://www.ebay.ca/itm/123456789012")]
+    [TestCase("https://www.cafr.ebay.ca/itm/camera/123456789012")]
+    public void CanadianEbayListingsUseCad(string url)
+    {
+        Assert.That(MarketplaceCatalog.TryResolve(url, out var address), Is.True);
+        Assert.That((address.Platform, address.Id, address.Country, address.Currency),
+            Is.EqualTo((Platform.Ebay, "123456789012", "", "CAD")));
+    }
+
     [Test]
     public void RemovesTrackingButRetainsFinnListingIdentity()
     {

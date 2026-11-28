@@ -10,7 +10,7 @@ public static class MarketplaceCatalog
 
     public static readonly IReadOnlyList<Marketplace> Marketplaces =
     [
-        new(Platform.Ebay, ["ebay.de", "ebay.at", "ebay.ch", "ebay.co.uk", "ebay.fr", "ebay.it", "ebay.es", "ebay.nl", "ebay.be", "ebay.com.be", "ebay.pl", "ebay.ie", "ebay.com"], @"^/itm/(?:[^/]+/)?(?<id>\d+)(?:/|$)"),
+        new(Platform.Ebay, ["ebay.de", "ebay.at", "ebay.ch", "ebay.co.uk", "ebay.fr", "ebay.it", "ebay.es", "ebay.nl", "ebay.be", "ebay.com.be", "ebay.pl", "ebay.ie", "ebay.com", "ebay.ca"], @"^/itm/(?:[^/]+/)?(?<id>\d+)(?:/|$)"),
         new(Platform.Kleinanzeigen, ["kleinanzeigen.de"], @"^/s-anzeige/[^/]+/(?<id>\d+)-\d+-\d+/?$", "DE"),
         new(Platform.Marktplaats, ["marktplaats.nl"], @"^/v/.*/(?<id>[ma]\d+)(?:-[^/]*)?/?$", "NL"),
         new(Platform.Willhaben, ["willhaben.at"], @"^/iad/(?<id>kaufen-und-verkaufen/d/[^/]+-\d+)/?$", "AT"),
@@ -89,6 +89,7 @@ public static class MarketplaceCatalog
         if (marketplace.Platform == Platform.Ebay) country = "";
         var currency = country switch { "PL" => "PLN", "CZ" => "CZK", "HU" => "HUF", "RO" => "RON", "SE" => "SEK", "NO" => "NOK", "DK" => "DKK", "CH" => "CHF", "GB" => "GBP", "DE" or "AT" or "FR" or "IT" or "ES" or "PT" or "NL" or "BE" or "IE" or "FI" or "HR" or "GR" or "CY" or "BG" or "SK" or "EE" or "LV" or "LT" or "LU" => "EUR", _ => marketplace.Currency };
         if (marketplace.Platform == Platform.Ebay && HostMatches(uri.IdnHost, "ebay.com")) currency = "USD";
+        if (marketplace.Platform == Platform.Ebay && HostMatches(uri.IdnHost, "ebay.ca")) currency = "CAD";
         if (marketplace.Platform is Platform.OLX or Platform.Bazos)
             id = uri.IdnHost.Split('.').Last().ToLowerInvariant() + ":" + id;
         address = new(marketplace.Platform, id, canonical.Uri.AbsoluteUri, country, currency);
