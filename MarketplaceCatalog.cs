@@ -48,7 +48,8 @@ public static class MarketplaceCatalog
         new(Platform.Vendora, ["vendora.gr", "vendora.cy"], @"^/items/(?<id>[^/]+)(?:/[^/]*)?/?$"),
         new(Platform.Jofogas, ["jofogas.hu"], @"^/[^/]+/[^/]+_(?<id>\d+)\.htm$", "HU", "HUF"),
         new(Platform.Njuskalo, ["njuskalo.hr"], @"^/[^/]+/[^/]+-oglas-(?<id>\d+)/?$", "HR"),
-        new(Platform.Poshmark, ["poshmark.com", "poshmark.ca"], @"^/listing/(?:[^/]+-)?(?<id>[0-9a-f]{24})/?$", "", "USD")
+        new(Platform.Poshmark, ["poshmark.com", "poshmark.ca"], @"^/listing/(?:[^/]+-)?(?<id>[0-9a-f]{24})/?$", "", "USD"),
+        new(Platform.Mercari, ["mercari.com"], @"^/us/item/(?<id>m[0-9]+)/?$", "US", "USD")
     ];
 
     public static bool HostMatches(string host, string domain) =>
