@@ -47,7 +47,8 @@ public static class MarketplaceCatalog
         new(Platform.MarktDe, ["markt.de"], @"^/.*?/a/(?<id>[^/]+)/?$", "DE"),
         new(Platform.Vendora, ["vendora.gr", "vendora.cy"], @"^/items/(?<id>[^/]+)(?:/[^/]*)?/?$"),
         new(Platform.Jofogas, ["jofogas.hu"], @"^/[^/]+/[^/]+_(?<id>\d+)\.htm$", "HU", "HUF"),
-        new(Platform.Njuskalo, ["njuskalo.hr"], @"^/[^/]+/[^/]+-oglas-(?<id>\d+)/?$", "HR")
+        new(Platform.Njuskalo, ["njuskalo.hr"], @"^/[^/]+/[^/]+-oglas-(?<id>\d+)/?$", "HR"),
+        new(Platform.Poshmark, ["poshmark.com", "poshmark.ca"], @"^/listing/(?:[^/]+-)?(?<id>[0-9a-f]{24})/?$", "", "USD")
     ];
 
     public static bool HostMatches(string host, string domain) =>
@@ -87,9 +88,15 @@ public static class MarketplaceCatalog
         }
         if (country == "UK") country = "GB";
         if (marketplace.Platform == Platform.Ebay) country = "";
+        if (marketplace.Platform == Platform.Poshmark && country.Length == 0) country = "US";
         var currency = country switch { "PL" => "PLN", "CZ" => "CZK", "HU" => "HUF", "RO" => "RON", "SE" => "SEK", "NO" => "NOK", "DK" => "DKK", "CH" => "CHF", "GB" => "GBP", "DE" or "AT" or "FR" or "IT" or "ES" or "PT" or "NL" or "BE" or "IE" or "FI" or "HR" or "GR" or "CY" or "BG" or "SK" or "EE" or "LV" or "LT" or "LU" => "EUR", _ => marketplace.Currency };
         if (marketplace.Platform == Platform.Ebay && HostMatches(uri.IdnHost, "ebay.com")) currency = "USD";
         if (marketplace.Platform == Platform.Ebay && HostMatches(uri.IdnHost, "ebay.ca")) currency = "CAD";
+        if (marketplace.Platform == Platform.Poshmark)
+        {
+            id = id.ToLowerInvariant();
+            if (country == "CA") currency = "CAD";
+        }
         if (marketplace.Platform is Platform.OLX or Platform.Bazos)
             id = uri.IdnHost.Split('.').Last().ToLowerInvariant() + ":" + id;
         address = new(marketplace.Platform, id, canonical.Uri.AbsoluteUri, country, currency);
@@ -97,6 +104,7 @@ public static class MarketplaceCatalog
     }
 
     public static string ResolveUrl(Platform platform, string id, string? storedUrl, string locale)
-        => TryResolve(storedUrl, out var address) && address.Platform == platform && address.Id == id
+        => TryResolve(storedUrl, out var address) && address.Platform == platform
+            && address.Id.Equals(id, platform == Platform.Poshmark ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)
             ? address.Url : Listing.GetUrlForListing(locale, platform, id);
 }

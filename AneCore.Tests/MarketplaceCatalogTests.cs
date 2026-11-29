@@ -62,8 +62,34 @@ public class MarketplaceCatalogTests
     [TestCase("https://www.facebook.com/marketplace/")]
     [TestCase("https://www.cardmarket.com/en/Pokemon/Products/Singles/Base-Set/Charizard")]
     [TestCase("https://www.finn.no/bap/forsale/ad.html?finnkode=evil")]
+    [TestCase("https://poshmark.com.evil.example/listing/642862a8932a8a8d3d006761")]
+    [TestCase("https://poshmark.com/brand/Electronics")]
+    [TestCase("https://poshmark.com/listing/Camera-642862a8932a8a8d3d00676")]
+    [TestCase("https://poshmark.com/listing/Camera-642862a8932a8a8d3d00676g")]
+    [TestCase("https://poshmark.com/listing/642862a8932a8a8d3d0067610")]
     public void RejectsSpoofedUrlsAndNonListingPages(string url) =>
         Assert.That(MarketplaceCatalog.TryResolve(url, out _), Is.False);
+
+    [TestCase("http://poshmark.com/listing/Sony-camera-642862A8932A8A8D3D006761?ref=feed#section",
+        "https://poshmark.com/listing/Sony-camera-642862A8932A8A8D3D006761", "US", "USD")]
+    [TestCase("https://poshmark.ca/listing/642862a8932a8a8d3d006761",
+        "https://poshmark.ca/listing/642862a8932a8a8d3d006761", "CA", "CAD")]
+    public void ResolvesPoshmarkListings(string url, string canonical, string country, string currency)
+    {
+        Assert.That(MarketplaceCatalog.TryResolve(url, out var address), Is.True);
+        Assert.That(address, Is.EqualTo(new MarketplaceCatalog.ListingAddress(Platform.Poshmark, "642862a8932a8a8d3d006761", canonical, country, currency)));
+        Assert.That(MarketplaceCatalog.ResolveUrl(Platform.Poshmark, "642862A8932A8A8D3D006761", url, "en-US"), Is.EqualTo(canonical));
+    }
+
+    [Test]
+    public void PoshmarkFallbackRequiresAValidIdAndIgnoresMismatchedStoredUrls()
+    {
+        Assert.That(MarketplaceCatalog.ResolveUrl(Platform.Poshmark, "642862A8932A8A8D3D006761",
+            "https://poshmark.ca/listing/642862a8932a8a8d3d006762", "en-US"),
+            Is.EqualTo("https://poshmark.com/listing/642862a8932a8a8d3d006761"));
+        Assert.That(MarketplaceCatalog.ResolveUrl(Platform.Poshmark, "search", null, "en-US"),
+            Is.EqualTo("https://ane.deals/auctions?platform=poshmark&id=search"));
+    }
 
     [TestCase("https://www.ebay.ca/itm/123456789012")]
     [TestCase("https://www.cafr.ebay.ca/itm/camera/123456789012")]

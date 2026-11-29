@@ -171,6 +171,8 @@ public class Listing
             return "https://" + id; // craiglist has multiple domains
         if (platform == Platform.Facebook)
             return $"https://www.facebook.com/marketplace/item/{id}";
+        if (platform == Platform.Poshmark && id.Length == 24 && id.All(char.IsAsciiHexDigit))
+            return $"https://poshmark.com/listing/{id.ToLowerInvariant()}";
         if (platform == Platform.Willhaben)
             return $"https://www.willhaben.at/iad/{id.TrimStart('/')}";
         if (platform == Platform.Gumtree)
