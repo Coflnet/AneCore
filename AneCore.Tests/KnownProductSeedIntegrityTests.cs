@@ -17,7 +17,8 @@ public class KnownProductSeedIntegrityTests
     {
         "storage_size", "ram_size", "screen_size", "color", "size", "platform", "registration_year", "edition_of", "edition_terms", "companion_of", "implied_attributes",
         "gender", "fashion_type", "material", "condition", "os", "os_version", "set_number", "device_type", "capacity_l", "product_kind", "wheel_size", "model_generation", "specificity", "megapixels", "optical_zoom",
-        "tool_type", "article_number", "length_mm", "wrench_size_mm", "socket_size_mm", "square_drive_inches", "socket_profile", "package_scope",
+        "tool_type", "article_number", "length_mm", "wrench_size_mm", "socket_size_mm", "square_drive_inches", "socket_profile", "package_scope", "gtin",
+        "garment_type", "fit", "fabric_structure", "closure",
         "channels", "microphone_inputs", "delay_time_ms", "program_count", "min_players", "max_players", "min_age",
         "width_cm", "height_cm", "depth_cm", "drawer_count", "resolution", "supports_3d", "flash_power_ws", "camera_mount", "language", "rear_speeds", "diameter_mm", "valve_type", "connector", "pickup_pattern", "key_count", "polyphony", "power_source", "engine_displacement_cc", "power_kw", "door_count", "scale",
     };
@@ -89,6 +90,10 @@ public class KnownProductSeedIntegrityTests
     {
         "Fahrzeuge & Teile>Fahrzeugersatzteile & -zubehör>Kfz-Teile",
         "Bekleidung & Accessoires>Schmuck>Armbanduhren & Taschenuhren",
+        "Bekleidung & Accessoires>Bekleidung>Hosen",
+        "Bekleidung & Accessoires>Bekleidung>Shirts & Tops",
+        "Bekleidung & Accessoires>Bekleidung>Überbekleidung>Mäntel & Jacken",
+        "Bekleidung & Accessoires>Bekleidung>Überbekleidung>Westen",
         "Elektronik>Audio>Audiokomponenten>Kopfhörer & Headsets>Kopfhörer",
         "Elektronik>Computer>Datenbrillen",
         "Elektronik>Computer>Desktop-Computer",
@@ -219,14 +224,34 @@ public class KnownProductSeedIntegrityTests
     }
 
     [Test]
-    public void ImpliedAttributes_NameASingleValuedVariantKey()
+    public void KnipexGtinsAreUniqueAndMatchThePublishedArticleVariants()
+    {
+        var articles = seed.Where(product => product.Id.StartsWith("knipex-") && product.PossibleAttributes.ContainsKey("gtin"))
+            .ToDictionary(product => product.Id, product => product.PossibleAttributes["gtin"].Single());
+        Assert.That(articles, Has.Count.GreaterThanOrEqualTo(261));
+        Assert.That(articles.Values.Distinct().Count(), Is.EqualTo(articles.Count));
+        Assert.That(articles["knipex-0302160"], Is.EqualTo("4003773023203"));
+        Assert.That(articles["knipex-0302180"], Is.EqualTo("4003773023197"));
+        Assert.That(articles["knipex-8701180"], Is.EqualTo("4003773022015"));
+        Assert.That(articles["knipex-8701300"], Is.EqualTo("4003773034087"));
+        foreach (var (article, gtin) in articles)
+        {
+            Assert.That(gtin, Does.Match("^4003773[0-9]{6}$"), article);
+            Assert.That(gtin.Select((digit, i) => (digit - '0') * (i % 2 == 0 ? 1 : 3)).Sum() % 10,
+                Is.Zero, article);
+        }
+    }
+
+    [Test]
+    public void ImpliedAttributes_NameAnAllowedSingleValuedAttribute()
     {
         var variantKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "storage_size", "ram_size" };
         foreach (var product in seed)
         {
             foreach (var key in KnownProductImpliedAttributes.ImpliedKeys(product))
             {
-                Assert.That(variantKeys.Contains(key), Is.True, $"{product.Id} implies '{key}', which is no capacity variant");
+                var apparelSpec = product.Vertical == "clothing" && key is "article_number" or "closure" or "fabric_structure" or "fit" or "garment_type" or "gender" or "material";
+                Assert.That(variantKeys.Contains(key) || apparelSpec, Is.True, $"{product.Id} implies unsupported attribute '{key}'");
                 Assert.That(KnownProductImpliedAttributes.ImpliedValue(product, key), Is.Not.Null,
                     $"{product.Id} implies '{key}' without exactly one verified value");
             }

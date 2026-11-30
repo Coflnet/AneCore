@@ -52,6 +52,9 @@ public class KnownProductMatcher
         Opts | RegexOptions.IgnoreCase);
 
     private static readonly Regex DjiAccessory = new(@"\b(?:batter(?:y|ies)|propellers?|gimbal|filters?|remote(?:\s+controller)?|controller|bedienungsanleitung|manuals?)\b", Opts);
+    private static readonly Regex ApparelArticle = new(
+        @"(?<![\p{L}\d])(?:(?<tag>sty|style|item)\s*#?\s*)?(?<article>f[0-9]{5}|[0-9]{5,6})(?<season>(?:sp?|fa?)[0-9]{2})?(?!(?:[-_./]\s*)?[\p{L}\d])",
+        Opts | RegexOptions.IgnoreCase);
 
     /// <summary>Words/phrases that unconditionally mark a listing as an accessory/part rather than the device itself.</summary>
     private static readonly string[] AccessoryWords =
@@ -119,6 +122,7 @@ public class KnownProductMatcher
     private readonly IReadOnlyList<KnownProduct> products;
     private readonly Dictionary<(string First, string? Second, string? Third), List<AliasEntry>> aliasIndex;
     private readonly Dictionary<string, List<(KnownProduct Product, Regex Pattern)>> handToolArticles;
+    private readonly Dictionary<string, KnownProduct[]> apparelArticles;
     private readonly string[] knownBrands;
     private readonly KnownProductEditions editions;
 
@@ -171,6 +175,9 @@ public class KnownProductMatcher
     {
         this.products = products;
         aliasIndex = BuildIndex(products);
+        apparelArticles = products.Where(IsExactApparelArticle)
+            .GroupBy(p => p.PossibleAttributes["article_number"].Single(), StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.ToArray(), StringComparer.OrdinalIgnoreCase);
         knownBrands = products.Select(p => p.Brand).Distinct().Where(b => !string.IsNullOrWhiteSpace(b)).Select(Normalize).Distinct().ToArray();
         editions = new KnownProductEditions(products);
         handToolArticles = products.Where(p => p.PossibleAttributes.GetValueOrDefault("product_kind")?.Contains("hand_tool") == true
@@ -266,6 +273,42 @@ public class KnownProductMatcher
         }
     }
 
+    /// <summary>Whether this apparel record requires a brand-qualified manufacturer style number.</summary>
+    public static bool IsExactApparelArticle(KnownProduct product) => product.Vertical == "clothing"
+        && product.PossibleAttributes.GetValueOrDefault("article_number") is { Count: 1 } articles
+        && articles.Single() is { Length: 5 or 6 } article
+        && (article.All(char.IsAsciiDigit)
+            || (article.Length == 6 && (article[0] is 'F' or 'f') && article.Skip(1).All(char.IsAsciiDigit)));
+
+    private IEnumerable<(AliasEntry Entry, int Start)> FindApparelArticles(string title, string normalizedTitle, string? brand)
+    {
+        if (apparelArticles.Count == 0)
+            yield break;
+        var paddedTitle = " " + normalizedTitle + " ";
+        var providedBrand = Normalize(brand ?? "");
+        foreach (Match match in ApparelArticle.Matches(title))
+        {
+            if (!apparelArticles.TryGetValue(match.Groups["article"].Value, out var candidates))
+                continue;
+            foreach (var candidate in candidates)
+            {
+                var candidateBrand = Normalize(candidate.Brand);
+                if (candidateBrand.Length == 0 || providedBrand.Length != 0 && providedBrand != candidateBrand)
+                    continue;
+                if (!paddedTitle.Contains(" " + candidateBrand + " ", StringComparison.Ordinal)
+                    && (providedBrand.Length == 0 || knownBrands.Any(other => other.Length > 2
+                        && paddedTitle.Contains(" " + other + " ", StringComparison.Ordinal))))
+                    continue;
+                // Only Patagonia documents these season suffixes on its style tags.
+                if (match.Groups["season"].Success && (candidateBrand != "patagonia" || !match.Groups["tag"].Success))
+                    continue;
+                var start = Normalize(title[..match.Index]).Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+                var tokens = Normalize(match.Value).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                yield return (new AliasEntry(candidate, tokens), start);
+            }
+        }
+    }
+
     /// <summary>Names a verified hand tool reference or a primary branded tool kind, without proving a single body,
     /// article variant, compatibility or quantity. Sets and related physical parts may contain a verified reference.</summary>
     public bool HasHandToolReference(string? title, IReadOnlyList<string>? categoryPath = null)
@@ -320,7 +363,8 @@ public class KnownProductMatcher
             return null;
 
         var matches = new List<(KnownProduct Product, int TokenCount, int StartIndex)>();
-        foreach (var (entry, i) in FindAliases(titleTokens).Concat(FindHandToolArticles(title, normalizedTitle)))
+        var aliases = FindAliases(titleTokens).Where(hit => !IsExactApparelArticle(hit.Entry.Product));
+        foreach (var (entry, i) in aliases.Concat(FindHandToolArticles(title, normalizedTitle)).Concat(FindApparelArticles(title, normalizedTitle, brand)))
         {
             var aliasTokens = entry.Tokens;
             // A vetted LEGO alias can name Dodge Charger; accessory words outside that span still veto it.
@@ -373,6 +417,8 @@ public class KnownProductMatcher
 
         if (matches.Where(m => m.Product.PossibleAttributes.GetValueOrDefault("product_kind")?.Contains("hand_tool") == true)
             .Select(m => m.Product.Id).Distinct().Skip(1).Any()) return null;
+        if (matches.Any(m => IsExactApparelArticle(m.Product)) && matches.Select(m => m.Product.Id).Distinct().Skip(1).Any())
+            return null;
 
         matches = ApplyContainerVeto(matches, titleTokens, normalizedTitle, title);
         if (matches.Count == 0)

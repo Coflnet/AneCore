@@ -1,0 +1,404 @@
+{
+  "products": [
+    {
+      "id": "patagonia-25528", "brand": "Patagonia", "model": "25528",
+      "name": "Patagonia Men's Better Sweater Fleece Jacket (25528)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 25528"],
+      "possibleAttributes": {
+        "article_number": ["25528"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["sweater knit fleece"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-25523", "brand": "Patagonia", "model": "25523",
+      "name": "Patagonia Men's Better Sweater Quarter-Zip Fleece (25523)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Shirts & Tops"],
+      "vertical": "clothing", "aliases": ["Patagonia 25523"],
+      "possibleAttributes": {
+        "article_number": ["25523"],
+        "garment_type": ["sweater"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["sweater knit fleece"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["quarter zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-25882", "brand": "Patagonia", "model": "25882",
+      "name": "Patagonia Men's Better Sweater Fleece Vest (25882)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Westen"],
+      "vertical": "clothing", "aliases": ["Patagonia 25882"],
+      "possibleAttributes": {
+        "article_number": ["25882"],
+        "garment_type": ["vest"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["sweater knit fleece"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-25543", "brand": "Patagonia", "model": "25543",
+      "name": "Patagonia Women's Better Sweater Fleece Jacket (25543)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 25543"],
+      "possibleAttributes": {
+        "article_number": ["25543"],
+        "garment_type": ["jacket"],
+        "gender": ["women"],
+        "fit": ["slim"],
+        "fabric_structure": ["sweater knit fleece"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-25618", "brand": "Patagonia", "model": "25618",
+      "name": "Patagonia Women's Better Sweater Quarter-Zip Fleece (25618)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Shirts & Tops"],
+      "vertical": "clothing", "aliases": ["Patagonia 25618"],
+      "possibleAttributes": {
+        "article_number": ["25618"],
+        "garment_type": ["sweater"],
+        "gender": ["women"],
+        "fit": ["slim"],
+        "fabric_structure": ["sweater knit fleece"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["quarter zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-25887", "brand": "Patagonia", "model": "25887",
+      "name": "Patagonia Women's Better Sweater Fleece Vest (25887)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Westen"],
+      "vertical": "clothing", "aliases": ["Patagonia 25887"],
+      "possibleAttributes": {
+        "article_number": ["25887"],
+        "garment_type": ["vest"],
+        "gender": ["women"],
+        "fit": ["slim"],
+        "fabric_structure": ["sweater knit fleece"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84212", "brand": "Patagonia", "model": "84212",
+      "name": "Patagonia Men's Nano Puff Jacket (84212)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84212"],
+      "possibleAttributes": {
+        "article_number": ["84212"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84213", "brand": "Patagonia", "model": "84213",
+      "name": "Patagonia Men's Nano Puff Jacket (84213)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84213"],
+      "possibleAttributes": {
+        "article_number": ["84213"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84222", "brand": "Patagonia", "model": "84222",
+      "name": "Patagonia Men's Nano Puff Hoody (84222)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84222"],
+      "possibleAttributes": {
+        "article_number": ["84222"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84223", "brand": "Patagonia", "model": "84223",
+      "name": "Patagonia Men's Nano Puff Hoody (84223)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84223"],
+      "possibleAttributes": {
+        "article_number": ["84223"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84242", "brand": "Patagonia", "model": "84242",
+      "name": "Patagonia Men's Nano Puff Vest (84242)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Westen"],
+      "vertical": "clothing", "aliases": ["Patagonia 84242"],
+      "possibleAttributes": {
+        "article_number": ["84242"],
+        "garment_type": ["vest"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84243", "brand": "Patagonia", "model": "84243",
+      "name": "Patagonia Men's Nano Puff Vest (84243)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Westen"],
+      "vertical": "clothing", "aliases": ["Patagonia 84243"],
+      "possibleAttributes": {
+        "article_number": ["84243"],
+        "garment_type": ["vest"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84217", "brand": "Patagonia", "model": "84217",
+      "name": "Patagonia Women's Nano Puff Jacket (84217)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84217"],
+      "possibleAttributes": {
+        "article_number": ["84217"],
+        "garment_type": ["jacket"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84218", "brand": "Patagonia", "model": "84218",
+      "name": "Patagonia Women's Nano Puff Jacket (84218)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84218"],
+      "possibleAttributes": {
+        "article_number": ["84218"],
+        "garment_type": ["jacket"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84227", "brand": "Patagonia", "model": "84227",
+      "name": "Patagonia Women's Nano Puff Hoody (84227)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84227"],
+      "possibleAttributes": {
+        "article_number": ["84227"],
+        "garment_type": ["jacket"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84228", "brand": "Patagonia", "model": "84228",
+      "name": "Patagonia Women's Nano Puff Hoody (84228)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Patagonia 84228"],
+      "possibleAttributes": {
+        "article_number": ["84228"],
+        "garment_type": ["jacket"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84247", "brand": "Patagonia", "model": "84247",
+      "name": "Patagonia Women's Nano Puff Vest (84247)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Westen"],
+      "vertical": "clothing", "aliases": ["Patagonia 84247"],
+      "possibleAttributes": {
+        "article_number": ["84247"],
+        "garment_type": ["vest"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "patagonia-84248", "brand": "Patagonia", "model": "84248",
+      "name": "Patagonia Women's Nano Puff Vest (84248)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Westen"],
+      "vertical": "clothing", "aliases": ["Patagonia 84248"],
+      "possibleAttributes": {
+        "article_number": ["84248"],
+        "garment_type": ["vest"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["quilted"],
+        "material": ["polyester"],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "material", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "carhartt-103828", "brand": "Carhartt", "model": "103828",
+      "name": "Carhartt Men's Duck Blanket-Lined Detroit Jacket (103828)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Carhartt 103828"],
+      "possibleAttributes": {
+        "article_number": ["103828"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["relaxed"],
+        "fabric_structure": ["cotton duck"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    },
+    {
+      "id": "carhartt-106234", "brand": "Carhartt", "model": "106234",
+      "name": "Carhartt Men's Re-Engineered Rugged Flex Duck Detroit Jacket (106234)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Carhartt 106234"],
+      "possibleAttributes": {
+        "article_number": ["106234"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["relaxed"],
+        "fabric_structure": ["cotton duck"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "closure": ["full zip"],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-outdoor-apparel"
+    }
+  ]
+}

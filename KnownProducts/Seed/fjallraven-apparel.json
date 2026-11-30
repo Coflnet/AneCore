@@ -1,0 +1,199 @@
+{
+  "products": [
+    {
+      "id": "fjallraven-f81679", "brand": "Fjällräven", "model": "F81679",
+      "name": "Fjällräven Men's Sten Jacket (F81679)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Fjällräven F81679"],
+      "possibleAttributes": {
+        "article_number": ["F81679"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 lite with g-1000 reinforcements"],
+        "closure": ["two-way zip"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f81698", "brand": "Fjällräven", "model": "F81698",
+      "name": "Fjällräven Men's Skogsö Jacket (F81698)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Fjällräven F81698"],
+      "possibleAttributes": {
+        "article_number": ["F81698"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 lite with g-1000 reinforcements"],
+        "closure": ["two-way zip"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f86702", "brand": "Fjällräven", "model": "F86702",
+      "name": "Fjällräven Women's Vidda Pro Ventilated Trousers (F86702)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Hosen"],
+      "vertical": "clothing", "aliases": ["Fjällräven F86702"],
+      "possibleAttributes": {
+        "article_number": ["F86702"],
+        "garment_type": ["trousers"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 with stretch panels"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f86706", "brand": "Fjällräven", "model": "F86706",
+      "name": "Fjällräven Women's Keb Trousers (F86706)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Hosen"],
+      "vertical": "clothing", "aliases": ["Fjällräven F86706"],
+      "possibleAttributes": {
+        "article_number": ["F86706"],
+        "garment_type": ["trousers"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 with stretch panels"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f87122", "brand": "Fjällräven", "model": "F87122",
+      "name": "Fjällräven Men's Greenland Winter Jacket (F87122)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Fjällräven F87122"],
+      "possibleAttributes": {
+        "article_number": ["F87122"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 with teddy fleece lining"],
+        "closure": ["two-way zip"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f87176", "brand": "Fjällräven", "model": "F87176",
+      "name": "Fjällräven Men's Keb Trousers (F87176)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Hosen"],
+      "vertical": "clothing", "aliases": ["Fjällräven F87176"],
+      "possibleAttributes": {
+        "article_number": ["F87176"],
+        "garment_type": ["trousers"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 with stretch panels"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f87177", "brand": "Fjällräven", "model": "F87177",
+      "name": "Fjällräven Men's Vidda Pro Trousers (F87177)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Hosen"],
+      "vertical": "clothing", "aliases": ["Fjällräven F87177"],
+      "possibleAttributes": {
+        "article_number": ["F87177"],
+        "garment_type": ["trousers"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f87178", "brand": "Fjällräven", "model": "F87178",
+      "name": "Fjällräven Men's Vidda Pro Ventilated Trousers (F87178)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Hosen"],
+      "vertical": "clothing", "aliases": ["Fjällräven F87178"],
+      "possibleAttributes": {
+        "article_number": ["F87178"],
+        "garment_type": ["trousers"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 with stretch panels"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f87202", "brand": "Fjällräven", "model": "F87202",
+      "name": "Fjällräven Men's Greenland Jacket (F87202)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Fjällräven F87202"],
+      "possibleAttributes": {
+        "article_number": ["F87202"],
+        "garment_type": ["jacket"],
+        "gender": ["men"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000"],
+        "closure": ["two-way zip"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    },
+    {
+      "id": "fjallraven-f89738", "brand": "Fjällräven", "model": "F89738",
+      "name": "Fjällräven Women's Greenland Winter Parka (F89738)",
+      "categories": ["Bekleidung & Accessoires", "Bekleidung", "Überbekleidung", "Mäntel & Jacken"],
+      "vertical": "clothing", "aliases": ["Fjällräven F89738"],
+      "possibleAttributes": {
+        "article_number": ["F89738"],
+        "garment_type": ["parka"],
+        "gender": ["women"],
+        "fit": ["regular"],
+        "fabric_structure": ["g-1000 with teddy fleece lining"],
+        "closure": ["two-way zip"],
+        "material": [],
+        "fashion_type": [],
+        "size": [],
+        "color": [],
+        "implied_attributes": ["article_number", "garment_type", "gender", "fit", "fabric_structure", "closure"]
+      },
+      "excludeTerms": [], "source": "seed:manufacturer-verified-2026-11-fjallraven"
+    }
+  ]
+}

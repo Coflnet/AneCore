@@ -352,6 +352,14 @@ The existing included-extra check preserves complete turntables offered with the
 These exclusions follow seven demonstrated matcher false joins in the pre-fix controls;
 they add no global accessory words or product-category heuristics.
 
+## KNIPEX manufacturer GTINs (2026-11-29)
+
+261 existing KNIPEX articles carry GTIN-13 values from the manufacturer. Each value
+uses the complete article number, the EAN digits printed in that article row and the
+published `4003773` prefix where abbreviated. Each value passes the GS1 check digit.
+Examples are `03 02 160` on page 24 and `87 01 180` on page 67. Codes apply to the
+specific article and packaging in the source. [KNIPEX 2026–27 EUR price list](https://web-assets.knipex.com/sites/default/files/2026-02/KNIPEX_Pricelist_2026-27_EN-EUR_XS_12.pdf)
+
 ## Hand-tool bodies and packaging aliases (2026-10-27)
 
 Twelve exact bodies in `resale-goods.json` and `bahco-hand-tools.json` use verified
@@ -713,3 +721,34 @@ incomplete and are not filled. The PS5 Slim Digital Edition gained 825 GB (CFI-2
 Europe, September 2025) next to 1 TB. A stated size off the verified list is dropped and not
 replaced. Review fixes: "Galaxy S20 Fan Edition" is the S20 FE (alias, "fan" excluded from the
 S20), "Xiaomi 13T" and "Xiaomi 13T Pro" are aliases of the Mi 13T entries.
+
+## Outdoor apparel style numbers (2026-11-29)
+
+`outdoor-apparel-style-numbers.json` records 20 manufacturer styles. The Better Sweater numbers are
+from [Patagonia Fall 2025 Group Sales](https://www.patagonia.com/on/demandware.static/Sites-patagonia-us-Site/Library-Sites-PatagoniaShared/en_US/PDF-US/GS_F25-080725.pdf).
+The same-name Nano Puff generations have separate numbers in [Patagonia Spring 2025 Group Sales](https://www.patagonia.com/on/demandware.static/Sites-patagonia-us-Site/Library-Sites-PatagoniaShared/en_US/PDF-US/PAT_S25_GroupSales-FINAL-021225.pdf)
+and [Patagonia Spring 2026 Group Sales](https://www.patagonia.com/on/demandware.static/Sites-patagonia-us-Site/Library-Sites-PatagoniaShared/en_US/PDF-US/GS_S26-021226.pdf).
+The Detroit jacket numbers and specifications come from [Carhartt's comparison of both styles](https://www.carhartt.com/blog-icons-re-engineered).
+[Patagonia's tag guide](https://www.patagonia.jp/jp-product-tags.html) documents the `STY`, `STYLE`, and `ITEM` prefixes and season suffixes.
+
+Each record describes a style across sizes and colours. The catalogue retains the seller's stated
+size and colour and records fit, garment type, construction and closure when established for the style.
+The identifiers are manufacturer style numbers. GTIN, value, condition, authenticity and printed
+patterns are outside the source evidence.
+
+## Fjällräven G-1000 apparel (2026-11-29)
+
+`fjallraven-apparel.json` records ten exact style articles from Fjällräven's product descriptions
+and technical details. Fit comes from the published fit designation. The rows describe the fabric
+construction and, for jackets, the main zip. Variant GTINs belong to individual sizes and colours.
+
+- F81679 [Sten Jacket M](https://www.fjallraven.com/ca/en-ca/men/jackets/outdoor-jackets/sten-jacket-m/?v=F81679%3A%3A7392158859429)
+- F81698 [Skogsö Jacket M](https://www.fjallraven.com/uk/en-gb/men/jackets/trekking-jackets/skogso-jacket-m/?v=F81698%3A%3A7323450859930)
+- F86702 [Vidda Pro Ventilated Trousers W](https://www.fjallraven.com/us/en-us/women/trousers/trekking-trousers/vidda-pro-ventilated-trs-w/)
+- F86706 [Keb Trousers W](https://www.fjallraven.com/uk/en-gb/women/trousers/trekking-trousers/keb-trousers-w/?v=F86706%3A%3A7323450906320)
+- F87122 [Greenland Winter Jacket M](https://www.fjallraven.com/eu/en-gb/men/jackets/outdoor-jackets/greenland-winter-jacket-m/)
+- F87176 [Keb Trousers M](https://www.fjallraven.com/uk/en-gb/men/trousers/trekking-trousers/keb-trousers-m/)
+- F87177 [Vidda Pro Trousers M](https://www.fjallraven.com/ca/en-ca/men/trousers/trekking-trousers/vidda-pro-trousers-m/?v=F87177%3A%3A7323450925628)
+- F87178 [Vidda Pro Ventilated Trousers M](https://www.fjallraven.com/eu/en-gb/men/trousers/trekking-trousers/vidda-pro-ventilated-trs-m/?v=F87178%3A%3A7323451157776)
+- F87202 [Greenland Jacket M](https://www.fjallraven.com/eu/en-gb/men/jackets/outdoor-jackets/greenland-jacket-m/?v=F87202%3A%3A7323450398132)
+- F89738 [Greenland Winter Parka W](https://www.fjallraven.com/eu/en-gb/women/jackets/parkas/greenland-winter-parka-w/?v=F89738%3A%3A7323450801847)
