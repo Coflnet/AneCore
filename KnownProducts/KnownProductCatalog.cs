@@ -40,14 +40,19 @@ public class KnownProductCatalog : IDisposable
     /// Reloads the snapshot from the store. Swallows and logs any failure, keeping the previous
     /// snapshot in place - callers (including the periodic timer) never need to handle exceptions.
     /// </summary>
-    public async Task RefreshAsync()
+    public Task RefreshAsync() => RefreshAsync(periodic: false);
+
+    private async Task RefreshAsync(bool periodic)
     {
-        await refreshLock.WaitAsync();
+        // A slow full scan can span multiple timer ticks. Only explicit refreshes need to queue.
+        if (!await refreshLock.WaitAsync(periodic ? 0 : Timeout.Infinite))
+            return;
         try
         {
             var loaded = await store.GetAllAsync();
+            var next = new KnownProductMatcher(loaded);
             snapshot = loaded;
-            matcher = new KnownProductMatcher(loaded);
+            matcher = next;
         }
         catch (Exception ex)
         {
@@ -66,7 +71,7 @@ public class KnownProductCatalog : IDisposable
     {
         if (timer != null)
             return;
-        timer = new Timer(_ => _ = RefreshAsync(), null, refreshImmediately ? TimeSpan.Zero : refreshInterval, refreshInterval);
+        timer = new Timer(_ => _ = RefreshAsync(periodic: true), null, refreshImmediately ? TimeSpan.Zero : refreshInterval, refreshInterval);
     }
 
     public void Dispose()

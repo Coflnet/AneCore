@@ -29,13 +29,32 @@ public class KnownProductRefreshSchedulingTests
         Assert.That(Stopwatch.GetElapsedTime(started, readAt), Is.GreaterThanOrEqualTo(TimeSpan.FromMilliseconds(125)));
     }
 
+    [Test]
+    public async Task BusyRefresh_DropsTimerReadButKeepsExplicitRefresh()
+    {
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var store = new SignalingStore { Gate = gate.Task };
+        using var catalog = new KnownProductCatalog(store, refreshInterval: TimeSpan.FromMinutes(1));
+        var slow = catalog.RefreshAsync();
+        await store.Reads.Reader.ReadAsync();
+        catalog.StartPeriodicRefresh();
+        await Task.Delay(150); // The immediate timer fires while the first read is in progress.
+        var manual = catalog.RefreshAsync();
+        Assert.That(manual.IsCompleted, Is.False);
+        gate.SetResult();
+        await Task.WhenAll(slow, manual).WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.That(store.Reads.Reader.Count, Is.EqualTo(1), "only the explicit refresh should queue");
+    }
+
     private sealed class SignalingStore : IKnownProductStore
     {
         public readonly Channel<long> Reads = Channel.CreateUnbounded<long>();
-        public Task<IReadOnlyList<KnownProduct>> GetAllAsync()
+        public Task Gate { get; init; } = Task.CompletedTask;
+        public async Task<IReadOnlyList<KnownProduct>> GetAllAsync()
         {
             Reads.Writer.TryWrite(Stopwatch.GetTimestamp());
-            return Task.FromResult<IReadOnlyList<KnownProduct>>([]);
+            await Gate;
+            return [];
         }
         public Task InitializeAsync() => Task.CompletedTask;
         public Task<KnownProduct?> GetAsync(string id) => Task.FromResult<KnownProduct?>(null);
