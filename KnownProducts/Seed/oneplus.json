@@ -927,7 +927,8 @@
       ],
       "vertical": "electronics",
       "aliases": [
-        "OnePlus Nord"
+        "OnePlus Nord",
+        "OnePlus Nord 5G"
       ],
       "possibleAttributes": {
         "storage_size": [
@@ -949,6 +950,8 @@
       "excludeTerms": [
         "2",
         "3",
+        "4",
+        "5",
         "ce",
         "n"
       ],
@@ -1174,6 +1177,68 @@
       },
       "excludeTerms": [],
       "source": "seed:techapi-2026-09"
+    },
+    {
+      "id": "oneplus-nord-4",
+      "brand": "OnePlus",
+      "model": "OnePlus Nord 4",
+      "name": "OnePlus Nord 4",
+      "categories": [
+        "Elektronik",
+        "Kommunikationsgeräte",
+        "Telefone",
+        "Mobiltelefone"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "OnePlus Nord 4"
+      ],
+      "possibleAttributes": {
+        "storage_size": [
+          "128GB",
+          "256GB",
+          "512GB"
+        ],
+        "ram_size": [
+          "8GB",
+          "12GB",
+          "16GB"
+        ],
+        "color": []
+      },
+      "excludeTerms": [],
+      "source": "seed:verified-oneplus-nord-4-2026-11"
+    },
+    {
+      "id": "oneplus-nord-5",
+      "brand": "OnePlus",
+      "model": "OnePlus Nord 5",
+      "name": "OnePlus Nord 5",
+      "categories": [
+        "Elektronik",
+        "Kommunikationsgeräte",
+        "Telefone",
+        "Mobiltelefone"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "OnePlus Nord 5"
+      ],
+      "possibleAttributes": {
+        "storage_size": [
+          "256GB",
+          "512GB"
+        ],
+        "ram_size": [
+          "8GB",
+          "12GB"
+        ],
+        "color": []
+      },
+      "excludeTerms": [
+        "g"
+      ],
+      "source": "seed:verified-oneplus-nord-5-2026-11"
     }
   ]
 }

@@ -60,7 +60,7 @@ public class KnipexCableToolCatalogTests
         var row = Catalog.Single(p => p.Source == Source && p.Model == article);
         Assert.That(row.Id, Is.EqualTo(id));
         Assert.That(Catalog.Count(p => p.Id == id || p.Brand == "KNIPEX" && p.Model == article), Is.EqualTo(1));
-        Assert.That(row.PossibleAttributes.Keys, Is.EquivalentTo(new[] { "product_kind", "tool_type", "article_number", "length_mm" }));
+        Assert.That(row.PossibleAttributes.Keys.Except(["gtin"]), Is.EquivalentTo(new[] { "product_kind", "tool_type", "article_number", "length_mm" }));
         foreach (var (key, value) in new[] { ("product_kind", "hand_tool"), ("tool_type", type), ("article_number", article), ("length_mm", length) })
             Assert.That(row.PossibleAttributes[key], Is.EquivalentTo(new[] { value }), article);
         foreach (var title in row.Aliases.Append("KNIPEX outil " + article))

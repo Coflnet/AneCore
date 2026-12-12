@@ -326,6 +326,115 @@
       "source": "seed:ios-device-list+apple-specs-2026-09"
     },
     {
+      "id": "apple-ipad-pro-11-inch-1st-generation",
+      "brand": "Apple",
+      "model": "iPad Pro 11-inch (1st generation)",
+      "name": "Apple iPad Pro 11-inch (1st generation)",
+      "categories": [
+        "Elektronik",
+        "Computer",
+        "Tablet-PCs"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "iPad Pro 11-inch (1st generation)",
+        "iPad Pro 11 A12X",
+        "iPad Pro 11 inch A12X",
+        "iPad Pro 11 zoll A12X",
+        "iPad Pro A1980",
+        "iPad Pro A2013",
+        "iPad Pro A1934",
+        "iPad Pro A1979"
+      ],
+      "possibleAttributes": {
+        "storage_size": [
+          "64GB",
+          "256GB",
+          "512GB",
+          "1TB"
+        ],
+        "os": [
+          "ipados"
+        ],
+        "color": []
+      },
+      "excludeTerms": [],
+      "source": "seed:apple-support-108043"
+    },
+    {
+      "id": "apple-ipad-pro-11-inch-2nd-generation",
+      "brand": "Apple",
+      "model": "iPad Pro 11-inch (2nd generation)",
+      "name": "Apple iPad Pro 11-inch (2nd generation)",
+      "categories": [
+        "Elektronik",
+        "Computer",
+        "Tablet-PCs"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "iPad Pro 11-inch (2nd generation)",
+        "iPad Pro 11 A12Z",
+        "iPad Pro 11 inch A12Z",
+        "iPad Pro 11 zoll A12Z",
+        "iPad Pro A2228",
+        "iPad Pro A2068",
+        "iPad Pro A2230",
+        "iPad Pro A2231"
+      ],
+      "possibleAttributes": {
+        "storage_size": [
+          "128GB",
+          "256GB",
+          "512GB",
+          "1TB"
+        ],
+        "os": [
+          "ipados"
+        ],
+        "color": []
+      },
+      "excludeTerms": [],
+      "source": "seed:apple-support-108043"
+    },
+    {
+      "id": "apple-ipad-pro-11-inch-4th-generation",
+      "brand": "Apple",
+      "model": "iPad Pro 11-inch (4th generation)",
+      "name": "Apple iPad Pro 11-inch (4th generation)",
+      "categories": [
+        "Elektronik",
+        "Computer",
+        "Tablet-PCs"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "iPad Pro 11-inch (4th generation)",
+        "iPad Pro 11 M2",
+        "iPad Pro 11 inch M2",
+        "iPad Pro 11 zoll M2",
+        "iPad Pro A2759",
+        "iPad Pro A2761",
+        "iPad Pro A2435",
+        "iPad Pro A2762"
+      ],
+      "possibleAttributes": {
+        "storage_size": [
+          "128GB",
+          "256GB",
+          "512GB",
+          "1TB",
+          "2TB"
+        ],
+        "os": [
+          "ipados"
+        ],
+        "color": []
+      },
+      "excludeTerms": [],
+      "source": "seed:apple-support-108043"
+    },
+    {
       "id": "apple-ipad-pro-11-inch-3rd-generation",
       "brand": "Apple",
       "model": "iPad Pro 11-inch (3rd generation)",
@@ -350,7 +459,14 @@
         "iPad Pro 3rd Generation",
         "iPad Pro Gen 3",
         "iPad Pro Generation 3",
-        "ipad pro 11 3rd generation"
+        "ipad pro 11 3rd generation",
+        "iPad Pro 11 M1",
+        "iPad Pro 11 inch M1",
+        "iPad Pro 11 zoll M1",
+        "iPad Pro A2377",
+        "iPad Pro A2459",
+        "iPad Pro A2301",
+        "iPad Pro A2460"
       ],
       "possibleAttributes": {
         "storage_size": [

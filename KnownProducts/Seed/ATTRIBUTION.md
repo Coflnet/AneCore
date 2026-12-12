@@ -145,6 +145,11 @@ omitted. Source SHA256 checks and the repeatable command are in `tools/catalog-i
 and its README. The dataset proves model existence; it does not claim manufacturer verification of
 every specification or current resale demand.
 
+Missing resolution, refresh rate and panel type in `monitors.json` and `monitors-expanded.json`
+come from [monitor.json at the same revision](https://github.com/docyx/pc-part-dataset/blob/c52a04ca9465c83997ed335f7767b09a2005dd26/data/json/monitor.json).
+The importer requires matching screen size and agreement across source rows for each field.
+It omits the disputed AOC 27G4XE resolution.
+
 PC component specification data derived from docyx/pc-part-dataset, MIT License:
 
 > MIT License
@@ -752,3 +757,13 @@ construction and, for jackets, the main zip. Variant GTINs belong to individual 
 - F87178 [Vidda Pro Ventilated Trousers M](https://www.fjallraven.com/eu/en-gb/men/trousers/trekking-trousers/vidda-pro-ventilated-trs-m/?v=F87178%3A%3A7323451157776)
 - F87202 [Greenland Jacket M](https://www.fjallraven.com/eu/en-gb/men/jackets/outdoor-jackets/greenland-jacket-m/?v=F87202%3A%3A7323450398132)
 - F89738 [Greenland Winter Parka W](https://www.fjallraven.com/eu/en-gb/women/jackets/parkas/greenland-winter-parka-w/?v=F89738%3A%3A7323450801847)
+
+## CPU cooler expansion (2026-11-29)
+
+`cpu-coolers-expanded.json` adds 1,733 exact model identities from
+[`cpu-cooler.json` at docyx/pc-part-dataset revision c52a04c](https://github.com/docyx/pc-part-dataset/blob/c52a04ca9465c83997ed335f7767b09a2005dd26/data/json/cpu-cooler.json),
+retrieved 2026-11-29 under the MIT license reproduced in section 8. Each alias is a complete
+source name. The importer omits names if the source rows disagree on fan speed, noise level,
+color, or size. These records establish model existence in the PCPartPicker-derived snapshot.
+The imported identities carry no inferred specifications. The SHA256 pin and regeneration
+command are in `tools/catalog-import`.

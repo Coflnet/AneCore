@@ -29,9 +29,7 @@
         "AirPods Generation 1",
         "Apple AirPods (1st generation)"
       ],
-      "possibleAttributes": {
-        "color": []
-      },
+      "possibleAttributes": {},
       "excludeTerms": [],
       "source": "seed:ios-device-list+apple-specs-2026-09"
     },
@@ -64,9 +62,7 @@
         "AirPods Generation 2",
         "Apple AirPods (2nd generation)"
       ],
-      "possibleAttributes": {
-        "color": []
-      },
+      "possibleAttributes": {},
       "excludeTerms": [],
       "source": "seed:ios-device-list+apple-specs-2026-09"
     },
@@ -99,9 +95,7 @@
         "AirPods Generation 3",
         "Apple AirPods (3rd generation)"
       ],
-      "possibleAttributes": {
-        "color": []
-      },
+      "possibleAttributes": {},
       "excludeTerms": [],
       "source": "seed:ios-device-list+apple-specs-2026-09"
     },
@@ -134,9 +128,7 @@
         "AirPods Generation 4",
         "Apple AirPods (4th generation)"
       ],
-      "possibleAttributes": {
-        "color": []
-      },
+      "possibleAttributes": {},
       "excludeTerms": [],
       "source": "seed:hand-curated-2026-09"
     },
@@ -180,9 +172,7 @@
         "AirPods Pro",
         "Apple AirPods Pro"
       ],
-      "possibleAttributes": {
-        "color": []
-      },
+      "possibleAttributes": {},
       "excludeTerms": [
         "2",
         "3",
@@ -221,11 +211,139 @@
         "AirPods Pro Generation 2",
         "Apple AirPods Pro (2nd generation)"
       ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:ios-device-list+apple-specs-2026-09"
+    },
+    {
+      "id": "apple-airpods-4th-generation-anc",
+      "brand": "Apple",
+      "model": "AirPods (4th generation) ANC",
+      "name": "Apple AirPods (4th generation) ANC",
+      "categories": [
+        "Elektronik",
+        "Audio",
+        "Audiokomponenten",
+        "Kopfhörer & Headsets",
+        "Kopfhörer"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "AirPods (4th generation) ANC",
+        "Apple AirPods (4th generation) ANC"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:apple-support-109525"
+    },
+    {
+      "id": "apple-airpods-4th-generation-without-anc",
+      "brand": "Apple",
+      "model": "AirPods (4th generation) Without ANC",
+      "name": "Apple AirPods (4th generation) Without ANC",
+      "categories": [
+        "Elektronik",
+        "Audio",
+        "Audiokomponenten",
+        "Kopfhörer & Headsets",
+        "Kopfhörer"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "AirPods (4th generation) Without ANC",
+        "Apple AirPods (4th generation) Without ANC"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:apple-support-109525"
+    },
+    {
+      "id": "apple-airpods-pro-2nd-generation-usb-c",
+      "brand": "Apple",
+      "model": "AirPods Pro (2nd generation) USB-C",
+      "name": "Apple AirPods Pro (2nd generation) USB-C",
+      "categories": [
+        "Elektronik",
+        "Audio",
+        "Audiokomponenten",
+        "Kopfhörer & Headsets",
+        "Kopfhörer"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "AirPods Pro (2nd generation) USB-C",
+        "Apple AirPods Pro (2nd generation) USB-C"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:apple-support-109525"
+    },
+    {
+      "id": "apple-airpods-pro-2nd-generation-lightning",
+      "brand": "Apple",
+      "model": "AirPods Pro (2nd generation) Lightning",
+      "name": "Apple AirPods Pro (2nd generation) Lightning",
+      "categories": [
+        "Elektronik",
+        "Audio",
+        "Audiokomponenten",
+        "Kopfhörer & Headsets",
+        "Kopfhörer"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "AirPods Pro (2nd generation) Lightning",
+        "Apple AirPods Pro (2nd generation) Lightning"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:apple-support-109525"
+    },
+    {
+      "id": "apple-airpods-max-usb-c",
+      "brand": "Apple",
+      "model": "AirPods Max USB-C",
+      "name": "Apple AirPods Max USB-C",
+      "categories": [
+        "Elektronik",
+        "Audio",
+        "Audiokomponenten",
+        "Kopfhörer & Headsets",
+        "Kopfhörer"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "AirPods Max USB-C",
+        "Apple AirPods Max USB-C"
+      ],
       "possibleAttributes": {
         "color": []
       },
       "excludeTerms": [],
-      "source": "seed:ios-device-list+apple-specs-2026-09"
+      "source": "seed:apple-support-109525"
+    },
+    {
+      "id": "apple-airpods-max-lightning",
+      "brand": "Apple",
+      "model": "AirPods Max Lightning",
+      "name": "Apple AirPods Max Lightning",
+      "categories": [
+        "Elektronik",
+        "Audio",
+        "Audiokomponenten",
+        "Kopfhörer & Headsets",
+        "Kopfhörer"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "AirPods Max Lightning",
+        "Apple AirPods Max Lightning"
+      ],
+      "possibleAttributes": {
+        "color": []
+      },
+      "excludeTerms": [],
+      "source": "seed:apple-support-109525"
     }
   ]
 }

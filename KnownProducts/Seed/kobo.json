@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "id": "kobo-libra-2",
+      "brand": "Kobo",
+      "model": "Libra 2",
+      "name": "Kobo Libra 2",
+      "categories": [
+        "Elektronik",
+        "Computer",
+        "E-Book-Reader & Handheld-Computer",
+        "E-Book-Reader"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Kobo Libra 2",
+        "Kobo Libra2",
+        "Kobo N418"
+      ],
+      "possibleAttributes": {
+        "storage_size": [
+          "32GB"
+        ],
+        "implied_attributes": [
+          "storage_size"
+        ],
+        "color": [
+          "black",
+          "white"
+        ]
+      },
+      "excludeTerms": [],
+      "source": "seed:verified-kobo-libra-2-n418-2026-11"
+    }
+  ]
+}

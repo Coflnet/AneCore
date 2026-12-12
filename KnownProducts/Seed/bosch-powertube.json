@@ -1,0 +1,88 @@
+{
+  "products": [
+    {
+      "id": "bosch-powertube625-bes2-horizontal",
+      "brand": "Bosch",
+      "model": "PowerTube625 BES2 Horizontal",
+      "name": "Bosch PowerTube625 BES2 Horizontal",
+      "categories": [
+        "Sportartikel",
+        "Outdoor-Aktivitäten",
+        "Radsport",
+        "Fahrradzubehör"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Bosch BBP290",
+        "Bosch BBP 290",
+        "PowerTube625 BES2 Horizontal"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:bosch-powertube-operating-instructions"
+    },
+    {
+      "id": "bosch-powertube625-bes2-vertical",
+      "brand": "Bosch",
+      "model": "PowerTube625 BES2 Vertical",
+      "name": "Bosch PowerTube625 BES2 Vertical",
+      "categories": [
+        "Sportartikel",
+        "Outdoor-Aktivitäten",
+        "Radsport",
+        "Fahrradzubehör"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Bosch BBP291",
+        "Bosch BBP 291",
+        "PowerTube625 BES2 Vertical"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:bosch-powertube-operating-instructions"
+    },
+    {
+      "id": "bosch-powertube625-smart-horizontal",
+      "brand": "Bosch",
+      "model": "PowerTube625 Smart Horizontal",
+      "name": "Bosch PowerTube625 Smart Horizontal",
+      "categories": [
+        "Sportartikel",
+        "Outdoor-Aktivitäten",
+        "Radsport",
+        "Fahrradzubehör"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Bosch BBP3760",
+        "Bosch BBP 3760",
+        "PowerTube625 Smart Horizontal"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:bosch-powertube-operating-instructions"
+    },
+    {
+      "id": "bosch-powertube625-smart-vertical",
+      "brand": "Bosch",
+      "model": "PowerTube625 Smart Vertical",
+      "name": "Bosch PowerTube625 Smart Vertical",
+      "categories": [
+        "Sportartikel",
+        "Outdoor-Aktivitäten",
+        "Radsport",
+        "Fahrradzubehör"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Bosch BBP3761",
+        "Bosch BBP 3761",
+        "PowerTube625 Smart Vertical"
+      ],
+      "possibleAttributes": {},
+      "excludeTerms": [],
+      "source": "seed:bosch-powertube-operating-instructions"
+    }
+  ]
+}

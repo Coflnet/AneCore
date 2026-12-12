@@ -387,7 +387,7 @@ original seed row and its curated aliases. Input is pinned to docyx/pc-part-data
 
 ```bash
 mkdir -p /tmp/ane-catalog-expand
-for category in monitor motherboard cpu internal-hard-drive memory headphones; do
+for category in monitor motherboard cpu internal-hard-drive memory headphones cpu-cooler; do
   curl --fail --silent --show-error \
     "https://raw.githubusercontent.com/docyx/pc-part-dataset/c52a04ca9465c83997ed335f7767b09a2005dd26/data/json/$category.json" \
     -o "/tmp/ane-catalog-expand/pcpp-$category.json"
@@ -397,13 +397,20 @@ python3 -m unittest discover -s tools/catalog-import -p 'test_*.py'
 dotnet test AneCore.Tests/AneCore.Tests.csproj --filter FullyQualifiedName~KnownProduct
 ```
 
-Run from the AneCore repository. Generated `*-expanded.json` files are excluded from importer input,
-so a second run or a clean regeneration produces byte-identical files. Run this after `build_seed.py`
-when rebuilding the original catalogue. No upstream requests happen during production startup.
+Run from the AneCore repository. The importer ignores previous copies of the files being regenerated,
+so successive runs produce byte-identical files. Run this after `build_seed.py` when rebuilding the
+original catalogue. No upstream requests happen during production startup.
+
+To regenerate the monitor files alone, run
+`python3 tools/catalog-import/expand_seed.py --raw-dir /tmp/ane-catalog-expand --only monitor`.
+The same pinned monitor snapshot fills missing resolution, refresh rate and panel type on existing
+models when the screen size matches and all rows for the source name agree on the field. These
+singleton facts are marked in `implied_attributes`. The AOC 27G4XE resolution is omitted because
+the snapshot conflicts with [AOC's specification](https://www.aoc.com/uk/gaming/monitors/27g4xe).
 
 | Category | Original | Added | Total |
 | --- | ---: | ---: | ---: |
-| Monitors | 150 | 4,540 | 4,690 |
+| Monitors | 150 | 4,538 | 4,688 |
 | Motherboards | 30 | 4,818 | 4,848 |
 | Headphones | 43 | 1,176 | 1,219 |
 | Entire catalogue | 1,074 | 10,534 | 11,608 |
@@ -441,8 +448,8 @@ catalogue refresh, while listing processing reuses that index.
 
 The same pinned docyx snapshot now supplies `cpu-expanded.json` (+772), `storage-expanded.json`
 (+1,405) and `ram-expanded.json` (+2,016). Total catalogue size is 15,801. All 11,608 prior rows,
-including ids, aliases and attributes, remain byte-identical. The command above regenerates all six
-expansion files; the input hashes protect the original retrieved bytes.
+including ids, aliases and attributes, remain byte-identical. The command above regenerates these
+expansion files, and the input hashes protect the original retrieved bytes.
 
 CPU names are deduplicated across tray/boxed rows only when core count, clocks, microarchitecture,
 TDP and graphics agree (961 distinct names, 189 already covered). Storage names must agree on drive
@@ -467,6 +474,18 @@ to 150 matches: exactly four explicit Gaming PC titles lose incorrect component 
 other stored title changes identity. With the fixed matcher applied to both catalogues, all 1,786
 stored titles have identical results; these samples demonstrate preservation and the container fix,
 not measured recall improvement for the new CPU/storage/RAM models.
+
+## CPU cooler expansion (2026-11-29)
+
+`cpu-coolers-expanded.json` adds 1,733 exact model identities from the pinned `cpu-cooler.json`
+snapshot. Of 2,851 source rows, 286 normalized model names were omitted because their source rows
+disagree on color, fan speed, noise level, or size. Model names require a number and are checked
+against the existing catalogue's IDs and aliases, including other expansion files. The full source
+name is the sole alias. Published specs are used to check identity, and the seed imports the model
+identity and the existing `Computer-Kühlkomponenten` category.
+
+To regenerate only this seed, keep the pinned `pcpp-cpu-cooler.json` from the download above and run
+`python3 tools/catalog-import/expand_seed.py --raw-dir /tmp/ane-catalog-expand --only cpu-cooler`.
 
 
 ## Camera and GPU family expansion (2026-10-24)

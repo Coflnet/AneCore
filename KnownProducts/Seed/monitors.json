@@ -17,6 +17,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.6\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -39,6 +53,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -61,6 +89,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -83,6 +125,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -105,6 +161,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "250Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -127,6 +197,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "65Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -149,6 +233,20 @@
       "possibleAttributes": {
         "screen_size": [
           "21.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -171,6 +269,20 @@
       "possibleAttributes": {
         "screen_size": [
           "21.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -193,6 +305,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -215,6 +341,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -237,6 +377,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -259,6 +413,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -281,6 +449,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.6\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -303,6 +485,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -325,6 +521,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -347,6 +557,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -369,6 +593,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -391,6 +629,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -413,6 +665,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -435,6 +701,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -457,6 +737,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -479,6 +773,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -501,6 +809,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -523,6 +845,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -545,6 +881,20 @@
       "possibleAttributes": {
         "screen_size": [
           "43.8\""
+        ],
+        "resolution": [
+          "3840x1080"
+        ],
+        "refresh_rate": [
+          "120Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [
@@ -569,6 +919,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -591,6 +955,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "390Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -613,6 +991,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -635,6 +1027,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -657,6 +1063,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "155Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -679,6 +1099,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -701,6 +1135,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -723,6 +1171,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -745,6 +1207,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -767,6 +1243,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "160Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -789,6 +1279,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "160Hz"
+        ],
+        "panel_type": [
+          "Mini LED IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -811,6 +1315,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "Mini LED VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -833,6 +1351,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -855,6 +1387,20 @@
       "possibleAttributes": {
         "screen_size": [
           "45.5\""
+        ],
+        "resolution": [
+          "5120x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -877,6 +1423,20 @@
       "possibleAttributes": {
         "screen_size": [
           "29.5\""
+        ],
+        "resolution": [
+          "2560x1080"
+        ],
+        "refresh_rate": [
+          "200Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -899,6 +1459,20 @@
       "possibleAttributes": {
         "screen_size": [
           "43\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "120Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -921,6 +1495,20 @@
       "possibleAttributes": {
         "screen_size": [
           "48\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "138Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -943,6 +1531,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "360Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -965,6 +1567,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -987,6 +1603,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1009,6 +1639,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1031,6 +1675,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "Mini LED IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1053,6 +1711,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1075,6 +1747,16 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "panel_type"
         ]
       },
       "excludeTerms": [
@@ -1101,6 +1783,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1123,6 +1819,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1145,6 +1855,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "120Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1167,6 +1891,20 @@
       "possibleAttributes": {
         "screen_size": [
           "35\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "200Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1189,6 +1927,20 @@
       "possibleAttributes": {
         "screen_size": [
           "39\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1211,6 +1963,20 @@
       "possibleAttributes": {
         "screen_size": [
           "44.5\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1233,6 +1999,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1255,6 +2035,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1277,6 +2071,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1299,6 +2107,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1321,6 +2143,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1343,6 +2179,16 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "280Hz"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate"
         ]
       },
       "excludeTerms": [],
@@ -1365,6 +2211,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1387,6 +2247,20 @@
       "possibleAttributes": {
         "screen_size": [
           "28\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1409,6 +2283,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "160Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1431,6 +2319,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1453,6 +2355,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "160Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1475,6 +2391,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1497,6 +2427,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1519,6 +2463,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1541,6 +2499,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1563,6 +2535,20 @@
       "possibleAttributes": {
         "screen_size": [
           "30\""
+        ],
+        "resolution": [
+          "2560x1080"
+        ],
+        "refresh_rate": [
+          "200Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1585,6 +2571,20 @@
       "possibleAttributes": {
         "screen_size": [
           "29.5\""
+        ],
+        "resolution": [
+          "2560x1080"
+        ],
+        "refresh_rate": [
+          "200Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1607,6 +2607,20 @@
       "possibleAttributes": {
         "screen_size": [
           "35\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "100Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1629,6 +2643,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.1\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "540Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1651,6 +2679,20 @@
       "possibleAttributes": {
         "screen_size": [
           "25\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1673,6 +2715,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "390Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1695,6 +2751,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1717,6 +2787,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1739,6 +2823,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "300Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1761,6 +2859,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1783,6 +2895,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "270Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1805,6 +2931,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1827,6 +2967,20 @@
       "possibleAttributes": {
         "screen_size": [
           "40\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1849,6 +3003,20 @@
       "possibleAttributes": {
         "screen_size": [
           "49\""
+        ],
+        "resolution": [
+          "5120x1440"
+        ],
+        "refresh_rate": [
+          "120Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1871,6 +3039,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.5\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1893,6 +3075,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1915,6 +3111,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "260Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1937,6 +3147,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1959,6 +3183,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "Nano IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -1981,6 +3219,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2003,6 +3255,20 @@
       "possibleAttributes": {
         "screen_size": [
           "26.7\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "QD-OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2025,6 +3291,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2047,6 +3327,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "QD-OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2069,6 +3363,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "170Hz"
+        ],
+        "panel_type": [
+          "Mini LED IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2091,6 +3399,20 @@
       "possibleAttributes": {
         "screen_size": [
           "44.5\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2113,6 +3435,20 @@
       "possibleAttributes": {
         "screen_size": [
           "49\""
+        ],
+        "resolution": [
+          "5120x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "QD-OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2135,6 +3471,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2157,6 +3507,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [
@@ -2182,6 +3546,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2204,6 +3582,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2226,6 +3618,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2248,6 +3654,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "240Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2270,6 +3690,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "180Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2292,6 +3726,20 @@
       "possibleAttributes": {
         "screen_size": [
           "30\""
+        ],
+        "resolution": [
+          "2560x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2314,6 +3762,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2336,6 +3798,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2358,6 +3834,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "2560x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2380,6 +3870,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.6\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "PLS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2402,6 +3906,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2424,6 +3942,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2446,6 +3978,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2468,6 +4014,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "160Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2490,6 +4050,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2512,6 +4086,20 @@
       "possibleAttributes": {
         "screen_size": [
           "28\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2534,6 +4122,20 @@
       "possibleAttributes": {
         "screen_size": [
           "28\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2556,6 +4158,20 @@
       "possibleAttributes": {
         "screen_size": [
           "28\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "TN"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2578,6 +4194,20 @@
       "possibleAttributes": {
         "screen_size": [
           "28\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2600,6 +4230,20 @@
       "possibleAttributes": {
         "screen_size": [
           "28\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2622,6 +4266,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2644,6 +4302,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2666,6 +4338,16 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate"
         ]
       },
       "excludeTerms": [],
@@ -2688,6 +4370,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2710,6 +4406,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2732,6 +4442,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "VA"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2778,6 +4502,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "1920x1080"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2800,6 +4538,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.1\""
+        ],
+        "resolution": [
+          "1920x1200"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2822,6 +4574,20 @@
       "possibleAttributes": {
         "screen_size": [
           "24.1\""
+        ],
+        "resolution": [
+          "1920x1200"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2844,6 +4610,20 @@
       "possibleAttributes": {
         "screen_size": [
           "23.8\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2866,6 +4646,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "144Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2888,6 +4682,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2910,6 +4718,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2932,6 +4754,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2954,6 +4790,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2976,6 +4826,20 @@
       "possibleAttributes": {
         "screen_size": [
           "26.9\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -2998,6 +4862,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "5120x2880"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3020,6 +4898,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "Mini LED IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3042,6 +4934,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "165Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3064,6 +4970,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "2560x1440"
+        ],
+        "refresh_rate": [
+          "75Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3086,6 +5006,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3108,6 +5042,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3130,6 +5078,20 @@
       "possibleAttributes": {
         "screen_size": [
           "31.5\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "OLED"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3152,6 +5114,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "120Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3174,6 +5150,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "Mini LED IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3196,6 +5186,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3218,6 +5222,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "120Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3240,6 +5258,20 @@
       "possibleAttributes": {
         "screen_size": [
           "34.1\""
+        ],
+        "resolution": [
+          "3440x1440"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3262,6 +5294,20 @@
       "possibleAttributes": {
         "screen_size": [
           "27\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3284,6 +5330,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
@@ -3306,6 +5366,20 @@
       "possibleAttributes": {
         "screen_size": [
           "32\""
+        ],
+        "resolution": [
+          "3840x2160"
+        ],
+        "refresh_rate": [
+          "60Hz"
+        ],
+        "panel_type": [
+          "IPS"
+        ],
+        "implied_attributes": [
+          "resolution",
+          "refresh_rate",
+          "panel_type"
         ]
       },
       "excludeTerms": [],
