@@ -581,6 +581,12 @@ public class KnownProductMatcherRealCatalogTests
     [TestCase("Bosch BBP291", "bosch-powertube625-bes2-vertical")]
     [TestCase("Bosch BBP3760", "bosch-powertube625-smart-horizontal")]
     [TestCase("Bosch BBP3761", "bosch-powertube625-smart-vertical")]
+    [TestCase("Bosch PowerTube 625 BES2 Horizontal", "bosch-powertube625-bes2-horizontal")]
+    [TestCase("Bosch PowerTube 625 BES2 Vertikal", "bosch-powertube625-bes2-vertical")]
+    [TestCase("Bosch PowerTube 625 Smart System Horizontal", "bosch-powertube625-smart-horizontal")]
+    [TestCase("Bosch PowerTube 625 Smart System Vertikal", "bosch-powertube625-smart-vertical")]
+    [TestCase("Bosch PowerTube 625 Smart System", null)]
+    [TestCase("Bosch PowerTube 625 Vertikal", null)]
     [TestCase("Bosch PowerTube 625", null)]
     public void CatalogueKeepsSpecificDeviceVariantsSeparate(string title, string? id) =>
         Assert.That(matcher.Match(title)?.Id, Is.EqualTo(id));

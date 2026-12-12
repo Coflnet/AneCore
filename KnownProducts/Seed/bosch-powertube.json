@@ -36,7 +36,8 @@
       "aliases": [
         "Bosch BBP291",
         "Bosch BBP 291",
-        "PowerTube625 BES2 Vertical"
+        "PowerTube625 BES2 Vertical",
+        "PowerTube625 BES2 Vertikal"
       ],
       "possibleAttributes": {},
       "excludeTerms": [],
@@ -57,7 +58,8 @@
       "aliases": [
         "Bosch BBP3760",
         "Bosch BBP 3760",
-        "PowerTube625 Smart Horizontal"
+        "PowerTube625 Smart Horizontal",
+        "PowerTube625 Smart System Horizontal"
       ],
       "possibleAttributes": {},
       "excludeTerms": [],
@@ -78,7 +80,10 @@
       "aliases": [
         "Bosch BBP3761",
         "Bosch BBP 3761",
-        "PowerTube625 Smart Vertical"
+        "PowerTube625 Smart Vertical",
+        "PowerTube625 Smart Vertikal",
+        "PowerTube625 Smart System Vertical",
+        "PowerTube625 Smart System Vertikal"
       ],
       "possibleAttributes": {},
       "excludeTerms": [],
