@@ -27,6 +27,35 @@ class PrefixExclusionTests(unittest.TestCase):
 
 
 class ExpansionTests(unittest.TestCase):
+    def test_cpu_coolers_preserve_other_seeds_and_skip_ambiguous_models(self):
+        import expand_seed as expansion
+        names = ["be quiet! Pure Rock 2", "be quiet! Pure Rock 2 FX", "be quiet! Pure Rock",
+                 "Cooler Master ML120", "Cooler Master ML120", "Noctua NH-D15"]
+        rows = [{"name": name, "size": size} for name, size in zip(names, [None, None, None, 120, 240, None])]
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            seeds = directory / "seeds"
+            seeds.mkdir()
+            raw = json.dumps(rows).encode()
+            (directory / "pcpp-cpu-cooler.json").write_bytes(raw)
+            original = json.dumps({"products": [{"id": "curated", "aliases": ["Noctua NH-D15"]}]}).encode()
+            other = seeds / "other-expanded.json"
+            other.write_bytes(original)
+            inputs = {**expansion.INPUTS, "cpu-cooler": (hashlib.sha256(raw).hexdigest(), *expansion.INPUTS["cpu-cooler"][1:])}
+            with patch.object(expansion, "INPUTS", inputs), patch.object(expansion.seed, "SEED_DIR", str(seeds)):
+                expansion.expand(directory, only="cpu-cooler")
+                output = seeds / "cpu-coolers-expanded.json"
+                first = output.read_bytes()
+                products = json.loads(first)["products"]
+                self.assertEqual([p["name"] for p in products], names[:2])
+                self.assertEqual(products[0]["brand"], "be quiet!")
+                self.assertEqual(products[0]["aliases"], [names[0]])
+                self.assertEqual(products[0]["excludeTerms"], ["fx"])
+                self.assertEqual(products[0]["categories"][-1], "Computer-Kühlkomponenten")
+                expansion.expand(directory, only="cpu-cooler")
+                self.assertEqual(first, output.read_bytes())
+                self.assertEqual(original, other.read_bytes())
+
     def test_reviewed_storage_spelling_preserves_aliases_and_capacity_variants(self):
         import expand_seed as expansion
         rows = [
@@ -163,9 +192,30 @@ class ReviewedDuplicateTests(unittest.TestCase):
                     self.assertNotIn(nz.slugify(old_name), products)
                     self.assertIn(old_name, products[nz.slugify(canonical)]["aliases"])
                 self.assertEqual(products["benq-gw2255"]["excludeTerms"], ["hm"])
-                self.assertEqual(products["lg-d2343pb-bn"]["possibleAttributes"], {"screen_size": ['23"']})
+                self.assertEqual(products["lg-d2343pb-bn"]["possibleAttributes"], {
+                    "screen_size": ['23"'], "resolution": ["1920x1080"], "implied_attributes": ["resolution"]
+                })
                 for model in ("rca-hp5042", "rca-rcahp5042", "rca-hp60a", "rca-rcahp60a", "lg-d2343p-bn"):
                     self.assertIn(model, products)
                 first = {f.name: f.read_bytes() for f in seeds.glob("*.json")}
                 expansion.expand(directory)
                 self.assertEqual(first, {f.name: f.read_bytes() for f in seeds.glob("*.json")})
+
+    def test_monitor_specs_fill_missing_consensus_facts_without_replacing_existing_fields(self):
+        import expand_seed as expansion
+        product = {"id": "example-123", "possibleAttributes": {
+            "screen_size": ['24"'], "refresh_rate": ["165Hz"], "implied_attributes": ["refresh_rate"]
+        }}
+        rows = [
+            {"screen_size": 24, "resolution": [1920, 1080], "refresh_rate": 144, "panel_type": "IPS"},
+            {"screen_size": 24, "resolution": [1920, 1080], "refresh_rate": 144, "panel_type": "VA"},
+        ]
+        self.assertTrue(expansion.add_monitor_specs(product, rows))
+        self.assertEqual(product["possibleAttributes"], {
+            "screen_size": ['24"'], "refresh_rate": ["165Hz"], "resolution": ["1920x1080"],
+            "implied_attributes": ["refresh_rate", "resolution"]
+        })
+        self.assertFalse(expansion.add_monitor_specs(product, rows))
+        rows[0]["screen_size"] = 27
+        rows[1]["panel_type"] = "IPS"
+        self.assertFalse(expansion.add_monitor_specs(product, rows))

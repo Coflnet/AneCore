@@ -24,6 +24,8 @@ internal sealed class EditionTitle
 
     private static readonly HashSet<string> MarkerWordSet = new(MarkerWords, StringComparer.Ordinal);
 
+    internal static readonly Regex ZeldaGame = new(@"\bzelda (?:the )?(?:minish cap|a link to the past|link to the past|four swords|links awakening|oracle of (?:ages|seasons))\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     /// <summary>Peripherals sold in an edition's design on their own ("Galaxy Black Controller", "30th Anniversary DualSense"): the edition words in front of them name the peripheral.</summary>
     private static readonly HashSet<string> PeripheralWords = new(StringComparer.Ordinal)
     {
@@ -86,6 +88,8 @@ internal sealed class EditionTitle
             if (!CountsAt(start, isMarker))
                 continue;
             if (isThemeWord && (IsInclusionObject(start) || NamesAPeripheral(start + words.Length)))
+                continue;
+            if (isThemeWord && words[0] == "zelda" && ZeldaGame.Match(string.Join(" ", tokens.Skip(start))) is { Success: true, Index: 0 })
                 continue;
             return true;
         }
@@ -162,6 +166,8 @@ internal sealed class EditionTitle
         {
             if (segments != null && segments[i] != segments[start])
                 return false;
+            if (tokens[i] is "spiel" or "spiele" or "spielen" or "game" or "games" or "giochi" or "jeux" or "juegos")
+                return true;
             if (ExtrasWords.Contains(tokens[i]))
                 return false;
             if (InclusionWords.Contains(tokens[i]))

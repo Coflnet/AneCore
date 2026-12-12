@@ -3068,6 +3068,9 @@
         "ram_size": [
           "8GB"
         ],
+        "implied_attributes": [
+          "ram_size"
+        ],
         "os": [
           "android"
         ],

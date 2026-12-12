@@ -22,7 +22,7 @@ internal static class LimitedDesignTitle
     private static readonly string[][] LimitedWords =
     {
         new[] { "limited" }, new[] { "limitiert" }, new[] { "limitierte" }, new[] { "limitierter" }, new[] { "sonderedition" }, new[] { "sonderausgabe" },
-        new[] { "numbered" }, new[] { "nummeriert" }, new[] { "special", "edition" },
+        new[] { "numbered" }, new[] { "nummeriert" }, new[] { "special", "edition" }, new[] { "edition", "speciale" },
     };
 
     private static readonly HashSet<string> AnniversaryWords = new(StringComparer.Ordinal)
@@ -73,6 +73,10 @@ internal static class LimitedDesignTitle
     /// <summary>A German ordinal ("35. Jubiläum"): the dot is the ordinal suffix, rewritten so the tokens read "35 th".</summary>
     private static readonly Regex DotOrdinal = new(@"(?<![\d.,])(\d{1,3})\.(?=\s|$)", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
+    private static readonly Regex AdvanceSp = new(@"\b(?:(?:game ?boy advance)|gba) sp\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex ZeldaDesign = new(@"\b(?:zelda (?:edition|editie|edicion|edizione|sonderedition|sonderausgabe|triforce)|triforce zelda)\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     /// <summary>The title names a limited or anniversary design of the console itself (see the class summary).</summary>
     internal static bool Names(string? title)
     {
@@ -81,8 +85,28 @@ internal static class LimitedDesignTitle
         var consoleEnd = ConsolePartEnd(withOrdinals, tokens);
         if (consoleEnd == 0)
             return false;
+        var consoleTitle = Array.IndexOf(tokens, "sp", 0, consoleEnd) >= 0 ? string.Join(' ', tokens.Take(consoleEnd)) : "";
+        var advanceSp = AdvanceSp.IsMatch(consoleTitle);
+        if (advanceSp && EditionTitle.ZeldaGame.Match(consoleTitle) is { Success: true } game)
+        {
+            consoleTitle = consoleTitle[..game.Index];
+            consoleEnd = consoleTitle.Count(c => c == ' ');
+        }
         var edition = new EditionTitle(withOrdinals, tokens, 0);
-        return NamesLimitedWord(tokens, consoleEnd, edition) || NamesNumberedAnniversary(tokens, consoleEnd, edition);
+        return NamesLimitedWord(tokens, consoleEnd, edition) || NamesNumberedAnniversary(tokens, consoleEnd, edition)
+            || (advanceSp && NamesAdvanceSpDesign(tokens, consoleEnd, consoleTitle, edition));
+    }
+
+    private static bool NamesAdvanceSpDesign(string[] tokens, int consoleEnd, string consoleTitle, EditionTitle edition)
+    {
+        var zelda = ZeldaDesign.IsMatch(consoleTitle);
+        for (var i = 0; i < consoleEnd; i++)
+        {
+            if ((tokens[i] is "tribal" or "tribale" or "famicom" || tokens[i] == "zelda" && zelda)
+                && edition.CountsAt(i, isMarker: false))
+                return true;
+        }
+        return false;
     }
 
     /// <summary>The number of tokens of the console's own part: those before the first separator and before the first inclusion, peripheral or game-list word.</summary>
@@ -98,7 +122,7 @@ internal static class LimitedDesignTitle
     {
         foreach (var words in LimitedWords)
         {
-            for (var start = 0; start < consoleEnd && start + words.Length <= tokens.Length; start++)
+            for (var start = 0; start + words.Length <= consoleEnd; start++)
             {
                 if (tokens.AsSpan(start, words.Length).SequenceEqual(words) && Counts(tokens, edition, start, start + words.Length))
                     return true;

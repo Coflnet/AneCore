@@ -19,7 +19,7 @@ public class KnipexElectronicSuperKnipsEsdCatalogTests
         var row = Catalog.Single(product => product.Id == id);
         Assert.That(row.Model, Is.EqualTo(article));
         Assert.That(row.Source, Is.EqualTo(Source));
-        Assert.That(row.PossibleAttributes.Keys, Is.EquivalentTo(new[] { "product_kind", "article_number", "length_mm" }));
+        Assert.That(row.PossibleAttributes.Keys, Is.EquivalentTo(new[] { "gtin", "product_kind", "article_number", "length_mm" }));
         Assert.That(row.PossibleAttributes["article_number"], Is.EqualTo(new[] { article }));
         Assert.That(row.PossibleAttributes["length_mm"], Is.EqualTo(new[] { "125" }));
         foreach (var title in row.Aliases.Append("KNIPEX Elektronikzange " + article))

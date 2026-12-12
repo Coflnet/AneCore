@@ -56,6 +56,9 @@ public class KnownProductMatcher
         @"(?<![\p{L}\d])(?:(?<tag>sty|style|item)\s*#?\s*)?(?<article>f[0-9]{5}|[0-9]{5,6})(?<season>(?:sp?|fa?)[0-9]{2})?(?!(?:[-_./]\s*)?[\p{L}\d])",
         Opts | RegexOptions.IgnoreCase);
 
+    private static readonly Regex EmptyPackaging = new(
+        @"\b(?:empty box|^box only|box only$|nur (?:karton|(?:original)?verpackung)(?! (?:beschadigt|beschaedigt)\b)|leere verpackung|leerer karton)\b", Opts);
+
     /// <summary>Words/phrases that unconditionally mark a listing as an accessory/part rather than the device itself.</summary>
     private static readonly string[] AccessoryWords =
     {
@@ -101,6 +104,13 @@ public class KnownProductMatcher
         @"\b(gehause|tasche|akku|controller|displayschutzglas|panzerglasfolie|hulle|huelle|schutzhulle)\s+(?:fur|fuer)\b",
         Opts);
 
+    private const string ComputerCoolingCategory = "Computer-Kühlkomponenten";
+    private static readonly Regex CpuCoolerNoun = new(
+        @"\b(?:(?:(?:cpu|prozessor|wasser|luft)\s*)?(?:kuhler|kuehler)|(?:cpu|prozessor)\s*(?:lufter|luefter))\b", Opts);
+    private static readonly Regex CoolerPart = new(
+        @"\b(?:ersatz\s*(?:lufter|luefter)|replacement\s+fan|(?:only|nur)\s+(?:fans?|lufter|pumpe|pump|radiator)|(?:fans?|pump|radiator)\s+only|" +
+        @"(?:mounting|retention)\s+(?:kit|bracket)|montage\s*(?:kit|satz)|halterung|backplate|(?:lcd|display)\s+upgrade\s+kit)\b", Opts);
+
     /// <summary>Titles containing one of these indicate a complete system, not a single listed part - see <see cref="IsCompleteSystemListing"/>.</summary>
     private static readonly string[] CompleteSystemWords =
     {
@@ -116,7 +126,7 @@ public class KnownProductMatcher
     /// </summary>
     private static readonly HashSet<string> ComponentCategoryLeaves = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Grafikkarten & Videoadapter", "Prozessoren", "RAM", "Motherboards", "Festplatten",
+        "Grafikkarten & Videoadapter", "Prozessoren", "RAM", "Motherboards", "Festplatten", ComputerCoolingCategory,
     };
 
     private readonly IReadOnlyList<KnownProduct> products;
@@ -358,8 +368,11 @@ public class KnownProductMatcher
             return null;
 
         var titleTokens = normalizedTitle.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        var accessory = IsAccessory(AccessoryText(title, normalizedTitle));
-        if (accessory && !titleTokens.Contains("lego", StringComparer.Ordinal))
+        var accessoryText = AccessoryText(title, normalizedTitle);
+        var accessory = IsAccessory(accessoryText);
+        var coolerNounOnly = accessory && CpuCoolerNoun.IsMatch(accessoryText)
+            && !IsAccessory(CpuCoolerNoun.Replace(accessoryText, "cooler"));
+        if (accessory && !coolerNounOnly && !titleTokens.Contains("lego", StringComparer.Ordinal))
             return null;
 
         var matches = new List<(KnownProduct Product, int TokenCount, int StartIndex)>();
@@ -367,9 +380,13 @@ public class KnownProductMatcher
         foreach (var (entry, i) in aliases.Concat(FindHandToolArticles(title, normalizedTitle)).Concat(FindApparelArticles(title, normalizedTitle, brand)))
         {
             var aliasTokens = entry.Tokens;
+            var cpuCooler = entry.Product.Categories.LastOrDefault() == ComputerCoolingCategory;
             // A vetted LEGO alias can name Dodge Charger; accessory words outside that span still veto it.
-            if (accessory && (entry.Product.Vertical != "lego"
+            if (accessory && !(cpuCooler && coolerNounOnly) && (entry.Product.Vertical != "lego"
                 || IsAccessory(string.Join(" ", titleTokens.Take(i).Concat(titleTokens.Skip(i + aliasTokens.Length))))))
+                continue;
+            if (cpuCooler && CoolerPart.Matches(normalizedTitle).Any(part =>
+                    !IsIncludedExtra(titleTokens, part.Index, part.Length, includePlus: SpacedPlus.IsMatch(title))))
                 continue;
             if (IsExcluded(entry.Product, titleTokens, i, aliasTokens.Length))
                 continue;
@@ -382,7 +399,7 @@ public class KnownProductMatcher
             if (entry.Product.Brand.Equals("DJI", StringComparison.OrdinalIgnoreCase)
                 && entry.Product.PossibleAttributes.GetValueOrDefault("device_type")?.Any(t => t is "drone" or "camera") == true
                 && (DjiPackage.IsMatch(normalizedTitle) || DjiAccessory.Matches(normalizedTitle)
-                    .Any(m => !IsIncludedExtra(normalizedTitle, titleTokens, m.Index, m.Length))))
+                    .Any(m => !IsIncludedExtra(titleTokens, m.Index, m.Length))))
                 continue;
             // Socket decimal sizes and attached article suffixes must not select a shorter catalogue SKU.
             if (entry.Product.PossibleAttributes.ContainsKey("socket_size_mm")
@@ -401,7 +418,7 @@ public class KnownProductMatcher
                 (LegoIncomplete.IsMatch(normalizedTitle)
                  || LegoDisplayExtra.IsMatch(normalizedTitle)
                  || LegoExtraWords.Matches(normalizedTitle)
-                     .Any(m => !IsIncludedExtra(normalizedTitle, titleTokens, m.Index, m.Length)
+                     .Any(m => !IsIncludedExtra(titleTokens, m.Index, m.Length)
                          && (m.Index < titleTokens.Take(i).Sum(t => t.Length + 1)
                              || m.Index >= titleTokens.Take(i + aliasTokens.Length).Sum(t => t.Length + 1)))
                  // A verified full alias can explain vehicle model/year numbers inside its own span.
@@ -435,6 +452,7 @@ public class KnownProductMatcher
     {
         if (matches.Count == 0)
             return null;
+        matches = WithoutBasesOfCodedVariants(matches, titleTokens);
         var best = matches.MaxBy(m => m.TokenCount);
         var tied = WithoutLaterCompanions(WithoutNamedBases(matches.Where(m => m.TokenCount == best.TokenCount).ToList()));
         if (tied.Select(m => m.Product.Id).Distinct(StringComparer.Ordinal).Skip(1).Any())
@@ -451,6 +469,18 @@ public class KnownProductMatcher
 
         var refined = editions.Refine(candidate, title, titleTokens, best.StartIndex + best.TokenCount);
         return refined ?? ChooseBest(matches.Where(m => !KnownProductEditions.IsEdition(m.Product)).ToList(), brand, title, titleTokens);
+    }
+
+    // A verified hardware code identifies the variant even when the family name is a longer alias.
+    private static List<(KnownProduct Product, int TokenCount, int StartIndex)> WithoutBasesOfCodedVariants(
+        List<(KnownProduct Product, int TokenCount, int StartIndex)> matches, string[] titleTokens)
+    {
+        if (matches.Count < 2 || !matches.Any(match => match.Product.PossibleAttributes.ContainsKey("model_code")))
+            return matches;
+        var title = " " + string.Join(' ', titleTokens) + " ";
+        var variants = matches.Where(match => match.Product.PossibleAttributes.GetValueOrDefault("model_code")
+            ?.Any(code => title.Contains(" " + Normalize(code) + " ", StringComparison.Ordinal)) == true).ToList();
+        return matches.Where(match => !variants.Any(variant => IsVariantOf(variant.Product, match.Product))).ToList();
     }
 
     /// <summary>
@@ -524,7 +554,9 @@ public class KnownProductMatcher
             && (titleTokens.Contains("mainboard") || titleTokens.Contains("motherboard"))
             && componentMatches.Any(m => m.Product.Categories[^1] == "Prozessoren");
         var multipleComponents = componentMatches.Select(m => m.Product.Id).Distinct().Count() >= 2;
-        if (!explicitSystem && !boardCpuBundle && !(multipleComponents && IsCompleteSystemListing(normalizedTitle)))
+        var coolingBundle = multipleComponents && title.Contains(" + ", StringComparison.Ordinal)
+            && componentMatches.Any(m => m.Product.Categories[^1] == ComputerCoolingCategory);
+        if (!explicitSystem && !boardCpuBundle && !coolingBundle && !(multipleComponents && IsCompleteSystemListing(normalizedTitle)))
             return matches;
         return matches.Where(m => !IsComponentCategory(m.Product)).ToList();
     }
@@ -566,6 +598,10 @@ public class KnownProductMatcher
         if (product.Categories.Count == 0)
             return true;
 
+        // A processor named for compatibility can share the Computerkomponenten parent.
+        if (categoryPath.Contains(ComputerCoolingCategory, StringComparer.OrdinalIgnoreCase) && IsComponentCategory(product))
+            return product.Categories[^1] == ComputerCoolingCategory;
+
         var taxonomy = Taxonomy.Value;
         var listingLabels = categoryPath.Where(c => !taxonomy.Roots.Contains(c)).ToList();
         var productLabels = product.Categories.Where(c => !taxonomy.Roots.Contains(c)).ToList();
@@ -597,7 +633,6 @@ public class KnownProductMatcher
             || product.PossibleAttributes.GetValueOrDefault("product_kind")?.Contains("hand_tool") == true
             || product.PossibleAttributes.GetValueOrDefault("device_type")?.Contains("turntable") == true)
         {
-            var title = string.Join(' ', titleTokens);
             foreach (var exclusion in product.ExcludeTerms)
             {
                 var term = Normalize(exclusion);
@@ -608,7 +643,7 @@ public class KnownProductMatcher
                 {
                     if ((i < aliasStart || i + terms.Length > aliasStart + aliasLength)
                         && titleTokens.AsSpan(i, terms.Length).SequenceEqual(terms)
-                        && !IsIncludedExtra(title, titleTokens, position, term.Length))
+                        && !IsIncludedExtra(titleTokens, position, term.Length))
                         return true;
                     position += titleTokens[i].Length + 1;
                 }
@@ -664,6 +699,9 @@ public class KnownProductMatcher
         // These whole-machine nouns do not offer a replacement battery.
         normalizedTitle = CordlessToolName.Replace(normalizedTitle, "werkzeug");
         var tokens = normalizedTitle.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var packaging = EmptyPackaging.Match(normalizedTitle);
+        if (packaging.Success && !IsIncludedExtra(tokens, packaging.Index, packaging.Length))
+            return true;
         foreach (var word in AccessoryWords)
         {
             var from = 0;
@@ -673,7 +711,7 @@ public class KnownProductMatcher
                 if (index < 0)
                     break;
                 from = index + word.Length;
-                if (!IsIncludedExtra(normalizedTitle, tokens, index, word.Length))
+                if (!IsIncludedExtra(tokens, index, word.Length))
                     return true;
             }
         }
@@ -684,7 +722,7 @@ public class KnownProductMatcher
     /// True when the accessory word at <paramref name="index"/> is an extra that is part of the offer, not the item itself: one of
     /// <see cref="IncludedMarkers"/> within the three words in front of it, or <see cref="IncludedAfterMarkers"/> right behind it.
     /// </summary>
-    private static bool IsIncludedExtra(string normalizedTitle, string[] tokens, int index, int length)
+    private static bool IsIncludedExtra(string[] tokens, int index, int length, bool includePlus = false)
     {
         var start = 0;
         var tokenIndex = -1;
@@ -703,7 +741,8 @@ public class KnownProductMatcher
 
         for (var back = 1; back <= 3 && tokenIndex - back >= 0; back++)
         {
-            if (IncludedMarkers.Contains(tokens[tokenIndex - back]))
+            var marker = tokens[tokenIndex - back];
+            if (IncludedMarkers.Contains(marker) || includePlus && marker == "plus")
                 return true;
         }
 

@@ -1,6 +1,105 @@
 {
   "products": [
     {
+      "id": "nintendo-game-boy-advance-sp",
+      "brand": "Nintendo",
+      "model": "Game Boy Advance SP",
+      "name": "Nintendo Game Boy Advance SP",
+      "categories": [
+        "Elektronik",
+        "Videospielkonsolen"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Nintendo Game Boy Advance SP",
+        "Game Boy Advance SP",
+        "Gameboy Advance SP",
+        "GBA SP"
+      ],
+      "possibleAttributes": {
+        "color": []
+      },
+      "excludeTerms": [],
+      "source": "seed:hand-curated-2026-11-editions"
+    },
+    {
+      "id": "nintendo-game-boy-advance-sp-tribal-edition",
+      "brand": "Nintendo",
+      "model": "Game Boy Advance SP Tribal Edition",
+      "name": "Nintendo Game Boy Advance SP Tribal Edition",
+      "categories": [
+        "Elektronik",
+        "Videospielkonsolen"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Game Boy Advance SP Tribal Edition"
+      ],
+      "possibleAttributes": {
+        "edition_of": [
+          "nintendo-game-boy-advance-sp"
+        ],
+        "edition_terms": [
+          "tribal|tribale",
+          "!reshell|aftermarket|shell|custom|repro|replacement"
+        ]
+      },
+      "excludeTerms": [],
+      "source": "seed:hand-curated-2026-11-editions"
+    },
+    {
+      "id": "nintendo-game-boy-advance-sp-zelda-edition",
+      "brand": "Nintendo",
+      "model": "Game Boy Advance SP Zelda Edition",
+      "name": "Nintendo Game Boy Advance SP Zelda Edition",
+      "categories": [
+        "Elektronik",
+        "Videospielkonsolen"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Game Boy Advance SP Zelda Edition"
+      ],
+      "possibleAttributes": {
+        "edition_of": [
+          "nintendo-game-boy-advance-sp"
+        ],
+        "edition_terms": [
+          "zelda",
+          "{edition}|triforce",
+          "!reshell|aftermarket|shell|custom|repro|replacement"
+        ]
+      },
+      "excludeTerms": [],
+      "source": "seed:hand-curated-2026-11-editions"
+    },
+    {
+      "id": "nintendo-game-boy-advance-sp-famicom-edition",
+      "brand": "Nintendo",
+      "model": "Game Boy Advance SP Famicom Edition",
+      "name": "Nintendo Game Boy Advance SP Famicom Edition",
+      "categories": [
+        "Elektronik",
+        "Videospielkonsolen"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Game Boy Advance SP Famicom Edition",
+        "Game Boy Advance SP Famicom Color"
+      ],
+      "possibleAttributes": {
+        "edition_of": [
+          "nintendo-game-boy-advance-sp"
+        ],
+        "edition_terms": [
+          "famicom",
+          "!super famicom|reshell|aftermarket|shell|custom|repro|replacement"
+        ]
+      },
+      "excludeTerms": [],
+      "source": "seed:nintendo-famicom-mini-2004"
+    },
+    {
       "id": "microsoft-xbox-360",
       "brand": "Microsoft",
       "model": "Microsoft Xbox 360",
@@ -680,6 +779,7 @@
         "Steam Deck 256GB",
         "Steam Deck 64GB",
         "Steam Deck LCD",
+        "Steamdeck LCD",
         "Valve Steam Deck LCD"
       ],
       "possibleAttributes": {
@@ -704,6 +804,7 @@
       "vertical": "electronics",
       "aliases": [
         "Steam Deck OLED",
+        "Steamdeck OLED",
         "Valve Steam Deck OLED"
       ],
       "possibleAttributes": {

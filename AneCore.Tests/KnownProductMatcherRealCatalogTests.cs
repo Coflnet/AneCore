@@ -12,7 +12,7 @@ public class KnownProductMatcherRealCatalogTests
 {
     private KnownProductMatcher matcher = null!;
 
-    [SetUp]
+    [OneTimeSetUp]
     public void SetUp()
     {
         matcher = new KnownProductMatcher(KnownProductSeed.LoadAll(includeExpandedCatalog: true));
@@ -24,6 +24,55 @@ public class KnownProductMatcherRealCatalogTests
         Assert.That(matcher.Match("MSI GeForce RTX 3060 Ti 12GB")!.Id, Is.EqualTo("nvidia-rtx-3060-ti"));
         Assert.That(matcher.Match("MSI GeForce RTX 3060 12GB")!.Id, Is.EqualTo("nvidia-rtx-3060"));
     }
+
+    [Test]
+    public void ImportedCpuCoolerModelsCanBeMatchedByTheirExactSourceNames()
+    {
+        var coolers = KnownProductSeed.LoadAll(true)
+            .Where(product => product.Categories.LastOrDefault() == "Computer-Kühlkomponenten").ToList();
+        Assert.That(coolers.Select(product => product.Id).Distinct().Count(), Is.GreaterThanOrEqualTo(1000));
+        var unmatched = coolers.Where(product => matcher.Match(product.Name)?.Id != product.Id).Select(product => product.Id).ToList();
+        Assert.That(unmatched, Is.Empty, $"{unmatched.Count} cooler names failed exact matching: {string.Join(", ", unmatched.Take(25))}");
+    }
+
+    [TestCase("Noctua NH-D15 CPU-Kühler für AM4", "noctua-nh-d15")]
+    [TestCase("Noctua NH-D15 G2 LBC CPU cooler", "noctua-nh-d15-g2-lbc")]
+    [TestCase("Antec KUHLER H2O 620", "antec-kuhler-h2o-620")]
+    [TestCase("ARCTIC Liquid Freezer III Pro 360 inkl. Halterung", "arctic-liquid-freezer-iii-pro-360")]
+    [TestCase("ARCTIC Liquid Freezer III Pro 360 + Halterung", "arctic-liquid-freezer-iii-pro-360")]
+    [TestCase("Ersatzlüfter Noctua NH-D15", null)]
+    [TestCase("Noctua NH-D15 mounting kit", null)]
+    [TestCase("Noctua NH-D15 Lüfter NF-A15 Ersatz", null)]
+    [TestCase("Noctua NH-D15 Montagekit AM5", null)]
+    [TestCase("Corsair iCUE H150i Elite LCD Display Upgrade Kit", null)]
+    [TestCase("Corsair iCUE H150i Elite LCD", "corsair-icue-h150i-elite-lcd")]
+    [TestCase("Gaming PC mit Noctua NH-D15", null)]
+    [TestCase("Intel Core i7-8700K + Noctua NH-D15", null)]
+    [TestCase("Kühler für Asus PRIME B550M-A", null)]
+    public void CoolerMatchesDistinguishModelsPartsAndSystems(string title, string? expected) =>
+        Assert.That(matcher.Match(title)?.Id, Is.EqualTo(expected));
+
+    [Test]
+    public void CoolerCategoryDoesNotMatchTheCompatibleProcessor()
+    {
+        string[] category = ["Elektronik", "Elektronisches Zubehör", "Computerkomponenten", "Computer-Kühlkomponenten"];
+        var product = matcher.Match("Arctic Freezer 34 eSports DUO für Ryzen 5 5600X", categoryPath: category);
+        Assert.That(product?.Id, Is.EqualTo("arctic-freezer-34"));
+    }
+
+    [Test]
+    public void BareN418DoesNotIdentifyAKobo() => Assert.That(matcher.Match("N418"), Is.Null);
+
+    [TestCase("Samsung Galaxy S23 Ultra empty box", null)]
+    [TestCase("Galaxy S23 Ultra box only", null)]
+    [TestCase("Box only - Samsung Galaxy S23 Ultra", null)]
+    [TestCase("Samsung Galaxy S23 Ultra in box only used twice", "samsung-galaxy-s23-ultra")]
+    [TestCase("Samsung Galaxy S23 Ultra nur Verpackung", null)]
+    [TestCase("Samsung Galaxy S23 Ultra nur Karton", null)]
+    [TestCase("Samsung Galaxy S23 Ultra nur Karton beschädigt", "samsung-galaxy-s23-ultra")]
+    [TestCase("Samsung Galaxy S23 Ultra mit Originalverpackung", "samsung-galaxy-s23-ultra")]
+    public void PhoneCartonsAreDistinguishedFromBoxedPhones(string title, string? expected) =>
+        Assert.That(matcher.Match(title)?.Id, Is.EqualTo(expected));
 
     [Test]
     public void Console_Ps5_DoesNotMatchProOrDigitalEdition()
@@ -238,6 +287,8 @@ public class KnownProductMatcherRealCatalogTests
         Assert.That(matcher.Match("Canon EOS R6")!.Id, Is.EqualTo("canon-eos-r6"));
         Assert.That(matcher.Match("Canon EOS R6 Mark II")!.Id, Is.EqualTo("canon-eos-r6-mark-ii"));
         Assert.That(matcher.Match("Canon R6 II")!.Id, Is.EqualTo("canon-eos-r6-mark-ii"));
+        Assert.That(matcher.Match("Canon EOS R6 MK II")!.Id, Is.EqualTo("canon-eos-r6-mark-ii"));
+        Assert.That(matcher.Match("Canon R6 Mk2")!.Id, Is.EqualTo("canon-eos-r6-mark-ii"));
     }
 
     [Test]
@@ -514,6 +565,32 @@ public class KnownProductMatcherRealCatalogTests
         Assert.That(matcher.Match("Microsoft Surface Laptop 6")!.Id, Is.EqualTo("microsoft-surface-laptop-6"));
         Assert.That(matcher.Match("Microsoft Surface Go 4")!.Id, Is.EqualTo("microsoft-surface-go-4"));
     }
+
+    [TestCase("A2096")]
+    [TestCase("A2700")]
+    [TestCase("A3055")]
+    public void BareAirPodsCodeDoesNotMatchCatalogue(string code) =>
+        Assert.That(matcher.Match(code), Is.Null);
+
+    [TestCase("Apple AirPods Max USB-C", "apple-airpods-max-usb-c")]
+    [TestCase("Apple AirPods Max Lightning", "apple-airpods-max-lightning")]
+    [TestCase("Apple iPad Pro 11-inch 1st generation", "apple-ipad-pro-11-inch-1st-generation")]
+    [TestCase("Apple iPad Pro 11-inch 2nd generation", "apple-ipad-pro-11-inch-2nd-generation")]
+    [TestCase("Apple iPad Pro 11-inch 4th generation", "apple-ipad-pro-11-inch-4th-generation")]
+    [TestCase("Bosch BBP290", "bosch-powertube625-bes2-horizontal")]
+    [TestCase("Bosch BBP291", "bosch-powertube625-bes2-vertical")]
+    [TestCase("Bosch BBP3760", "bosch-powertube625-smart-horizontal")]
+    [TestCase("Bosch BBP3761", "bosch-powertube625-smart-vertical")]
+    [TestCase("Bosch PowerTube 625", null)]
+    public void CatalogueKeepsSpecificDeviceVariantsSeparate(string title, string? id) =>
+        Assert.That(matcher.Match(title)?.Id, Is.EqualTo(id));
+
+    [TestCase("Google Pixel 8", "ram_size", "8GB")]
+    [TestCase("Samsung Galaxy S23", "ram_size", "8GB")]
+    [TestCase("OnePlus Nord 4", "ram_size", null)]
+    [TestCase("Kobo N418", "storage_size", "32GB")]
+    public void CatalogueImpliesOnlyVerifiedFixedCapacities(string title, string key, string? value) =>
+        Assert.That(KnownProductImpliedAttributes.ImpliedValue(matcher.Match(title)!, key), Is.EqualTo(value));
 
     [Test]
     public void Dell_XpsAndLatitude_Match()

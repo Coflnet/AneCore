@@ -68,7 +68,7 @@ public class KnipexCirclipCatalogTests
         Assert.That(row, Is.Not.Null, article);
         Assert.That(Catalog.Count(product => product.Id == id || product.Brand == "KNIPEX" && product.Model == article), Is.EqualTo(1));
         Assert.That(row!.Source, Is.EqualTo(Source));
-        Assert.That(row.PossibleAttributes.Keys, Is.EquivalentTo(new[] { "product_kind", "tool_type", "article_number", "length_mm" }));
+        Assert.That(row.PossibleAttributes.Keys, Is.EquivalentTo(new[] { "gtin", "product_kind", "tool_type", "article_number", "length_mm" }));
         foreach (var (key, value) in new[] { ("product_kind", "hand_tool"), ("tool_type", type), ("article_number", article), ("length_mm", length) })
             Assert.That(row.PossibleAttributes[key], Is.EquivalentTo(new[] { value }), article);
         foreach (var title in row.Aliases.Append("KNIPEX circlip pliers " + article))

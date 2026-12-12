@@ -11,7 +11,7 @@ public static class ResaleCatalog
     private static readonly Regex NonSale = new(@"\b(?:suche|gesucht|wanted|ankauf|vermiete|vermietung|rental)\b|\b(?:zu\s+vermieten|repair\s+service|reparatur(?:service)?|serviceangebot)\b", Options);
     private static readonly Regex NotOffer = new(@"\b(?:konvolut|sammlung|restposten|bundle|unvollstandig|incomplete|ersatzteile?|einzelteile?|nachbau|kompatibel)\b", Options);
     private static readonly Regex Media = new(@"\b(?:anleitung|bedienungsanleitung|handbuch|manuals?|instructions?|katalog|poster|buch|leerkarton|leerbox)\b", Options);
-    private static readonly Regex Parts = new(@"\b(?:glaskanne|kaffeekanne|filterhalter|sattel|lenker|pedale|objektiv|lens|gehause|zahnrad|stativ|tripod)\b", Options);
+    private static readonly Regex Parts = new(@"\b(?:glaskanne|kaffeekanne|filterhalter|sattel|lenker|pedale|objektive?n?|lens|lenses|lenzen|objectifs?|obiettivo|obiettivi|lente|gehause|zahnrad|stativ|tripod)\b", Options);
     private static readonly Regex AccessoryFor = new(@"\b(?:fur|fuer|for|pour|per)\s+(.+)$", Options);
     private static readonly Regex IncludedManual = new(@"\b(?:mit|inkl\.?|inklusive|with)\s+(?:anleitung|handbuch|manual|instructions)\b", Options);
     private static readonly Regex CameraExtras = new(@"\s*(?:\+|mit|inkl\.?|inklusive|with)\s+(?:kamera\s*)?(?:tasche|bag|stativ|tripod)(?:\s*(?:&|und|and|\+)\s*(?:tasche|bag|stativ|tripod))*\s*$", Options);

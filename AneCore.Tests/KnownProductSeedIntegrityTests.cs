@@ -17,10 +17,10 @@ public class KnownProductSeedIntegrityTests
     {
         "storage_size", "ram_size", "screen_size", "color", "size", "platform", "registration_year", "edition_of", "edition_terms", "companion_of", "implied_attributes",
         "gender", "fashion_type", "material", "condition", "os", "os_version", "set_number", "device_type", "capacity_l", "product_kind", "wheel_size", "model_generation", "specificity", "megapixels", "optical_zoom",
-        "tool_type", "article_number", "length_mm", "wrench_size_mm", "socket_size_mm", "square_drive_inches", "socket_profile", "package_scope", "gtin",
+        "tool_type", "article_number", "length_mm", "wrench_size_mm", "socket_size_mm", "square_drive_inches", "socket_profile", "package_scope", "model_code", "gtin",
         "garment_type", "fit", "fabric_structure", "closure",
         "channels", "microphone_inputs", "delay_time_ms", "program_count", "min_players", "max_players", "min_age",
-        "width_cm", "height_cm", "depth_cm", "drawer_count", "resolution", "supports_3d", "flash_power_ws", "camera_mount", "language", "rear_speeds", "diameter_mm", "valve_type", "connector", "pickup_pattern", "key_count", "polyphony", "power_source", "engine_displacement_cc", "power_kw", "door_count", "scale",
+        "width_cm", "height_cm", "depth_cm", "drawer_count", "resolution", "refresh_rate", "panel_type", "supports_3d", "flash_power_ws", "camera_mount", "language", "rear_speeds", "diameter_mm", "valve_type", "connector", "pickup_pattern", "key_count", "polyphony", "power_source", "engine_displacement_cc", "power_kw", "door_count", "scale",
     };
 
     private IReadOnlyList<KnownProduct> seed = null!;
@@ -104,6 +104,7 @@ public class KnownProductSeedIntegrityTests
         "Elektronik>Audio>Audioplayer & -rekorder>Plattenspieler",
         "Elektronik>Elektronische Leiterplatten & Bauteile>Leiterplatten>Computer-Leiterplatten>Motherboards",
         "Elektronik>Elektronisches Zubehör>Computerkomponenten>Computer-Steckkarten>Grafikkarten & Videoadapter",
+        "Elektronik>Elektronisches Zubehör>Computerkomponenten>Computer-Kühlkomponenten",
         "Elektronik>Elektronisches Zubehör>Computerkomponenten>Prozessoren",
         "Elektronik>Elektronisches Zubehör>Computerkomponenten>Speichergeräte>Festplatten",
         "Elektronik>Elektronisches Zubehör>Speicher>RAM",
@@ -131,6 +132,7 @@ public class KnownProductSeedIntegrityTests
         "Elektronik>Audio>Audiokomponenten>Mikrofone",
         "Kunst & Unterhaltung>Hobby & Kunst>Musikinstrumente>Elektronische Musikinstrumente>Musik-Keyboards",
         "Sportartikel>Outdoor-Aktivitäten>Radsport>Fahrradbauteile>Fahrradschaltungsteile>Fahrradkassetten",
+        "Sportartikel>Outdoor-Aktivitäten>Radsport>Fahrradzubehör",
         "Sportartikel>Outdoor-Aktivitäten>Radsport>Fahrradzubehör>Zubehör für Fahrradcomputer",
         "Heimwerkerbedarf>Werkzeuge",
         "Heimwerkerbedarf>Werkzeuge>Zangen",
@@ -250,12 +252,34 @@ public class KnownProductSeedIntegrityTests
         {
             foreach (var key in KnownProductImpliedAttributes.ImpliedKeys(product))
             {
+                var monitorSpec = product.Categories.Contains("Computermonitore") && key is "resolution" or "refresh_rate" or "panel_type";
                 var apparelSpec = product.Vertical == "clothing" && key is "article_number" or "closure" or "fabric_structure" or "fit" or "garment_type" or "gender" or "material";
-                Assert.That(variantKeys.Contains(key) || apparelSpec, Is.True, $"{product.Id} implies unsupported attribute '{key}'");
+                Assert.That(variantKeys.Contains(key) || monitorSpec || apparelSpec, Is.True, $"{product.Id} implies unsupported attribute '{key}'");
                 Assert.That(KnownProductImpliedAttributes.ImpliedValue(product, key), Is.Not.Null,
                     $"{product.Id} implies '{key}' without exactly one verified value");
             }
         }
+    }
+
+    [Test]
+    public void MonitorsProvideSearchableSpecsForAtLeastOneThousandDistinctModels()
+    {
+        var monitors = seed.Where(product => product.Categories.Contains("Computermonitore"));
+        var enriched = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var monitor in monitors)
+        {
+            var specs = KnownProductImpliedAttributes.Fill(monitor, new Dictionary<string, string>(), []);
+            if (specs.Count == 0)
+                continue;
+            enriched.Add(monitor.Id);
+            foreach (var (key, value) in specs)
+            {
+                if (key == "resolution") Assert.That(value, Does.Match(@"^[1-9]\d+x[1-9]\d+$"));
+                if (key == "refresh_rate") Assert.That(value, Does.Match(@"^[1-9]\d*(?:\.\d+)?Hz$"));
+                if (key == "panel_type") Assert.That(value, Is.Not.Empty);
+            }
+        }
+        Assert.That(enriched, Has.Count.GreaterThanOrEqualTo(1000));
     }
 
     [Test]

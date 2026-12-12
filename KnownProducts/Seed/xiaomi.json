@@ -3104,7 +3104,9 @@
         "color": []
       },
       "excludeTerms": [
-        "pro"
+        "pro",
+        "4g",
+        "5g"
       ],
       "source": "seed:techapi-2026-09"
     },
@@ -3438,6 +3440,78 @@
       },
       "excludeTerms": [],
       "source": "seed:manufacturer-verified-2026-10-25"
+    },
+    {
+      "id": "xiaomi-redmi-note-13-4g",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13 4G",
+      "name": "Xiaomi Redmi Note 13 4G",
+      "categories": [
+        "Elektronik",
+        "Kommunikationsgeräte",
+        "Telefone",
+        "Mobiltelefone"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Redmi Note 13 4G",
+        "Xiaomi Redmi Note 13 4G",
+        "23129RAA4G"
+      ],
+      "possibleAttributes": {
+        "model_code": [
+          "23129RAA4G"
+        ],
+        "storage_size": [
+          "128GB",
+          "256GB"
+        ],
+        "ram_size": [
+          "6GB",
+          "8GB"
+        ],
+        "color": []
+      },
+      "excludeTerms": [
+        "pro"
+      ],
+      "source": "seed:verified-mi-redmi-note-13-specs-2026-11"
+    },
+    {
+      "id": "xiaomi-redmi-note-13-5g",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13 5G",
+      "name": "Xiaomi Redmi Note 13 5G",
+      "categories": [
+        "Elektronik",
+        "Kommunikationsgeräte",
+        "Telefone",
+        "Mobiltelefone"
+      ],
+      "vertical": "electronics",
+      "aliases": [
+        "Redmi Note 13 5G",
+        "Xiaomi Redmi Note 13 5G",
+        "2312DRAABG"
+      ],
+      "possibleAttributes": {
+        "model_code": [
+          "2312DRAABG"
+        ],
+        "storage_size": [
+          "128GB",
+          "256GB"
+        ],
+        "ram_size": [
+          "6GB",
+          "8GB"
+        ],
+        "color": []
+      },
+      "excludeTerms": [
+        "pro"
+      ],
+      "source": "seed:verified-mi-redmi-note-13-5g-specs-2026-11"
     }
   ]
 }
