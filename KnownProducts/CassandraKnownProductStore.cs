@@ -100,10 +100,10 @@ public class CassandraKnownProductStore : IKnownProductStore
                     page = await query.ExecutePagedAsync();
                     break;
                 }
-                catch (ReadTimeoutException) when (attempt < 2)
+                catch (ReadTimeoutException) when (attempt < 5)
                 {
-                    // Preserve completed pages; retry only this cursor, with a fresh driver query.
-                    await Task.Delay(TimeSpan.FromMilliseconds(250 * (attempt + 1)));
+                    // Back off on this cursor (250 ms to 4 s) instead of restarting a multi-minute scan.
+                    await Task.Delay(TimeSpan.FromMilliseconds(250 << attempt));
                 }
             }
             products.AddRange(page);

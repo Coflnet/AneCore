@@ -9,11 +9,11 @@ public class KnownProductPagingRetryTests
     [Test]
     public async Task ReadTimeout_RetriesOnlyFailedPageWithoutDuplicateRows_AndNextScanStartsFresh()
     {
-        using var database = new PagedSession { Failures = 2 };
+        using var database = new PagedSession { Failures = 5 };
         var store = new CassandraKnownProductStore(database.Session);
         var products = await store.GetAllAsync();
         Assert.That(products.Select(p => p.Id), Is.EqualTo(new[] { "one", "two", "three", "four", "five", "six" }));
-        Assert.That(database.Cursors, Is.EqualTo(new[] { 0, 1, 1, 1, 2 }));
+        Assert.That(database.Cursors, Is.EqualTo(new[] { 0, 1, 1, 1, 1, 1, 1, 2 }));
         Assert.That(database.PageSizes, Is.All.EqualTo(500));
 
         database.Cursors.Clear();
@@ -23,12 +23,12 @@ public class KnownProductPagingRetryTests
     }
 
     [Test]
-    public void ExhaustedPageReadTimeout_PropagatesAfterThreeAttempts()
+    public void ExhaustedPageReadTimeout_PropagatesAfterSixAttempts()
     {
-        using var database = new PagedSession { Failures = 3 };
+        using var database = new PagedSession { Failures = 6 };
         var store = new CassandraKnownProductStore(database.Session);
         Assert.ThrowsAsync<ReadTimeoutException>(async () => await store.GetAllAsync());
-        Assert.That(database.Cursors, Is.EqualTo(new[] { 0, 1, 1, 1 }));
+        Assert.That(database.Cursors, Is.EqualTo(new[] { 0, 1, 1, 1, 1, 1, 1 }));
     }
 
     [Test]
@@ -38,7 +38,7 @@ public class KnownProductPagingRetryTests
         using var catalog = new KnownProductCatalog(new CassandraKnownProductStore(database.Session));
         await catalog.RefreshAsync();
         var complete = catalog.Snapshot;
-        database.Failures = 3;
+        database.Failures = 6;
         await catalog.RefreshAsync();
         Assert.That(catalog.Snapshot, Is.SameAs(complete));
         Assert.That(catalog.Snapshot, Has.Count.EqualTo(6));
